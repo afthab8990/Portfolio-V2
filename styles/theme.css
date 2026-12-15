@@ -1,0 +1,116 @@
+/* =========================================================
+   THEME — every colour on the site lives in this file.
+   =========================================================
+
+   How it works
+   ------------
+   1. CORE PALETTE   five colours. Change these and the whole site follows.
+   2. DERIVED        tints, lines and shadows mixed from the palette.
+                     They update by themselves, no need to touch them.
+   3. ROLES          which palette colour each part of the site uses.
+                     Change these to recolour one area only
+                     (e.g. make Services dark, or Contact light).
+
+   4. LIGHT THEME    overrides used when the light theme is switched on.
+   5. ACCENT OPTIONS the swatches offered in the colour picker (top right).
+
+   main.css never uses a raw hex/rgb value, only these variables.
+   One exception: <meta name="theme-color"> in index.html (mobile
+   browser bar colour) should match --ink by hand.
+   ========================================================= */
+
+:root {
+    /* ---------- 1. CORE PALETTE ---------- */
+    --ink:   #0b0b0a;   /* main dark: page background, dark text on light areas */
+    --ink-2: #161614;   /* slightly lighter dark: alternate panels */
+    --bone:  #efebe3;   /* main light: text on dark, light sections */
+    --bone-2: #e2ddd2;  /* slightly darker light: alternate panels in light theme */
+    --acid-default: #2dff03;   /* default accent: highlights, loader, contact, hovers */
+    /* the active accent = the visitor's pick from section 5, else the default */
+    --acid: var(--accent-choice, var(--acid-default));
+    --muted: #8b887f;   /* secondary text */
+
+    /* ---------- 2. DERIVED (auto) ---------- */
+    --line:        color-mix(in srgb, var(--page-text) 14%, transparent);  /* hairlines on the page */
+    --line-strong: color-mix(in srgb, var(--page-text) 30%, transparent);
+    --line-dark:   color-mix(in srgb, var(--ink) 16%, transparent);   /* hairlines on light */
+    --bone-soft:   color-mix(in srgb, var(--bone) 62%, transparent);  /* body text on dark panels */
+    --ink-soft:    color-mix(in srgb, var(--ink) 65%, transparent);   /* body text on light */
+    --ink-faint:   color-mix(in srgb, var(--ink) 45%, transparent);   /* placeholders on light */
+    --accent-ring: color-mix(in srgb, var(--acid) 60%, transparent);  /* pulsing dot */
+    --shade:       var(--ink);                                        /* darkening of stacked panels */
+    --shadow:      color-mix(in srgb, var(--ink) 30%, transparent);
+
+    /* ---------- 3. ROLES ---------- */
+    --page-bg:       var(--ink);
+    --page-text:     var(--bone);
+    --accent:        var(--acid);
+    --on-accent:     var(--ink);    /* text/icons placed on the accent colour */
+    --selection-bg:  var(--acid);
+
+    --loader-bg:     var(--acid);
+    --loader-text:   var(--ink);
+
+    --services-bg:   var(--bone);
+    --services-text: var(--ink);
+    /* service rows cycle through these three */
+    --panel-1-bg: var(--ink);   --panel-1-text: var(--bone);
+    --panel-2-bg: var(--acid);  --panel-2-text: var(--ink);
+    --panel-3-bg: var(--ink-2); --panel-3-text: var(--bone);
+
+    --contact-bg:    var(--acid);
+    --contact-text:  var(--ink);
+
+    --footer-bg:     var(--ink);
+    --footer-text:   var(--bone);
+
+    /* sticky section tag (top-left pill) */
+    --tag-bg:   var(--acid);
+    --tag-text: var(--ink);
+    --contact-tag-bg:   var(--ink);   /* pill on the accent-coloured contact section */
+    --contact-tag-text: var(--acid);
+
+    /* round "Send it" button */
+    --button-bg:         var(--ink);
+    --button-text:       var(--bone);
+    --button-hover-bg:   var(--bone);
+    --button-hover-text: var(--ink);
+
+    /* nav, cursor, hero name/text: drawn with mix-blend-mode: difference so
+       they stay readable on any background, in both themes. Keep this light. */
+    --blend-text: var(--bone);
+
+    /* NOTE: the hero name uses mix-blend-mode: difference, so where the
+       accent-coloured cursor lens passes under it the letters show the
+       "opposite" colour of --acid (bluish for lime). That is automatic. */
+}
+
+/* ---------- 4. LIGHT THEME ----------
+   Applied when <html data-theme="light">. Only roles change; the palette
+   above stays the same, so editing a palette colour updates both themes. */
+:root[data-theme="light"] {
+    --page-bg:   var(--bone);
+    --page-text: var(--ink);
+    --muted:     #6c695f;
+
+    --services-bg:   var(--ink);
+    --services-text: var(--bone);
+    --panel-1-bg: var(--bone);   --panel-1-text: var(--ink);
+    --panel-3-bg: var(--bone-2); --panel-3-text: var(--ink);
+
+    --footer-bg:   var(--bone-2);
+    --footer-text: var(--ink);
+}
+
+/* ---------- 5. ACCENT OPTIONS ----------
+   Swatches in the colour picker. Swatch 0 is always --acid-default.
+   Change these values freely; to add/remove one, also add/remove its
+   button in index.html (class="swatch" data-swatch="N"). */
+:root {
+    --swatch-1: #2c6fff;   /* electric blue */
+    --swatch-2: #f24100;   /* signal orange */
+    --swatch-3: #ff4fa3;   /* hot pink */
+    --swatch-4: #fbff00;   /* yellow */
+    --swatch-5: #18af6b;   /* turquoise */
+}
+

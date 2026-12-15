@@ -18,6 +18,8 @@
 .home .details{
     display: flex;
     align-items: center;
+    flex-direction: column;
+
 }
 
 .scroller{
@@ -63,7 +65,7 @@
 }
 
 .expertise p{
-    font-size: 80px;
+    font-size: clamp(24px,5vw,80px);
     font-weight: 800;
     text-align: justify;
 
@@ -71,15 +73,42 @@
 
 .details .name{
     font-family: 'ClashDisplay-Semi';
-    font-size: 120px;
+    font-size: clamp(36px , 6vw, 120px);
     margin: 8px;
     mix-blend-mode: difference;
     pointer-events: none;
 }
 
+.expertise-marquee{
+    visibility: hidden;
+    height: 10vh;
+    position: absolute;
+    bottom: 0;
+    background-color: var(--color-highlight);
+    color: var(--color-light);
+    font-size: clamp(24px,6vw,60px);
+    font-family: 'ClashDisplay-Semi';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
 .addi{
     flex: 1;
 }
+
+@media (max-width: 768px) {
+    .expertise-marquee{
+        visibility: visible;
+    }
+
+    .expertise{
+        visibility: hidden;
+    }
+
+  }
+
+
 
 /* Home end */
 
