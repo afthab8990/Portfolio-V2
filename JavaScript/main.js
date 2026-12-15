@@ -419,9 +419,9 @@
 
     if (finePointer && !reduced) {
         hoverHandlers.push((el) => {
+            // Projects show a "Click to view" label on the trailing card instead of a cursor bubble.
             const view = el && el.closest('[data-cursor]');
             const link = el && el.closest('a, button, [data-magnetic], input, textarea');
-            cursor.classList.toggle('is-view', !!view);
             cursor.classList.toggle('is-link', !view && !!link);
         });
     }

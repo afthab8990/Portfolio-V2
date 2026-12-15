@@ -286,7 +286,7 @@ h1, h2, h3, .work__name { overflow-wrap: normal; word-break: normal; hyphens: no
 
 .roll { display: inline-block; overflow: hidden; vertical-align: top; }
 .roll span { display: inline-block; position: relative; transition: transform 0.55s var(--ease); }
-.roll span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--accent); }
+.roll span::after { content: attr(data-text); position: absolute; left: 0; top: 100%; color: var(--accent-text); }
 .nav .roll span::after { color: var(--blend-text); }
 .roll:hover span, .roll:focus-visible span { transform: translateY(-100%); }
 
@@ -456,7 +456,10 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
     pointer-events: none;
     will-change: transform;
 }
-.hero__meta, .hero__title, .hero__bottom { position: relative; z-index: 1; }
+.hero__meta, .hero__title, .hero__lede, .hero__scroll { position: relative; z-index: 1; }
+/* .hero__bottom must NOT get a z-index: that would isolate the lede and its
+   mix-blend-mode would stop working (white text on the light theme). */
+.hero__bottom { position: relative; }
 .hero__meta, .hero__title, .hero__lede { color: var(--blend-text); }
 .hero__meta {
     display: flex;
@@ -523,7 +526,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
     max-width: 16ch;
     margin-bottom: clamp(60px, 8vw, 120px);
 }
-.about__statement .hl { color: var(--accent); font-style: italic; font-family: var(--body); font-weight: 300; letter-spacing: -0.04em; }
+.about__statement .hl { color: var(--accent-text); font-style: italic; font-family: var(--body); font-weight: 300; letter-spacing: -0.04em; }
 .scrub .w { opacity: 0.14; }
 .no-js .scrub .w { opacity: 1; }
 
@@ -553,7 +556,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
 }
 .row:hover { color: var(--on-accent); }
 .row:hover::before { transform: scaleY(1); }
-.row__num { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--accent); transition: color 0.5s; }
+.row__num { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--accent-text); transition: color 0.5s; }
 .row:hover .row__num, .row:hover .row__desc { color: var(--on-accent); }
 .row__title { font-family: var(--display); font-weight: 600; font-size: clamp(28px, 3.6vw, 60px); line-height: 1; letter-spacing: -0.02em; text-transform: uppercase; transition: transform 0.6s var(--ease); }
 .row:hover .row__title { transform: translateX(14px); }
@@ -591,7 +594,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
     font-size: 13px;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--accent);
+    color: var(--accent-text);
     line-height: 36px;             /* matches pill height so label aligns with first line */
 }
 .skill dd {
@@ -739,7 +742,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
 .work__item:last-child { border-bottom: 1px solid var(--line); }
 .work__item > * { transition: opacity 0.5s var(--ease); }
 .work.is-hovering .work__item:not(.is-active) > * { opacity: 0.22; }
-.work__num { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--accent); }
+.work__num { font-family: var(--display); font-weight: 500; font-size: 14px; color: var(--accent-text); }
 .work__name {
     font-family: var(--display);
     font-weight: 600;
@@ -753,7 +756,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
 .work__type { font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .work__info { grid-column: 2 / 4; color: var(--muted); font-weight: 300; max-width: 60ch; }
 .work__info p + p { margin-top: 10px; }
-.work__stack { font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.work__stack { font-family: var(--display); font-weight: 500; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-text); }
 
 /* Trailing boxes that follow the cursor over the project list (desktop) */
 .trail { position: fixed; inset: 0; pointer-events: none; z-index: 60; }
@@ -773,6 +776,23 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
     background: var(--accent);
     color: var(--on-accent);
     padding: 22px 24px 24px;
+}
+/* "Click to view" label sitting on top edge of the card */
+.trail__cta {
+    position: absolute;
+    left: 0;
+    bottom: 100%;
+    display: inline-flex;
+    gap: 8px;
+    padding: 7px 12px;
+    background: var(--on-accent);
+    color: var(--accent);
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 .trail__content { display: flex; flex-direction: column; gap: 12px; }
 .trail__head { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 600; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 10px; border-bottom: 1px solid var(--line-dark); }

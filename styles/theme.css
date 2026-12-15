@@ -45,6 +45,10 @@
     --page-bg:       var(--ink);
     --page-text:     var(--bone);
     --accent:        var(--acid);
+    /* accent used as TEXT on the page background (small labels, numbers,
+       highlighted words). Same as the accent on dark; darkened on light
+       so pale accents like yellow stay readable. */
+    --accent-text:   var(--acid);
     --on-accent:     var(--ink);    /* text/icons placed on the accent colour */
     --selection-bg:  var(--acid);
 
@@ -92,6 +96,7 @@
     --page-bg:   var(--bone);
     --page-text: var(--ink);
     --muted:     #6c695f;
+    --accent-text: color-mix(in srgb, var(--acid) 45%, var(--ink));
 
     --services-bg:   var(--ink);
     --services-text: var(--bone);
