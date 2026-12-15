@@ -1,417 +1,406 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afthab.in</title>
-    <link rel="stylesheet" href="./styles/common.css">
-    <link rel="stylesheet" href="./styles/home.css">
-    <link rel="stylesheet" href="./styles/about.css">
-    <link rel="stylesheet" href="./styles/services.css">
-    <link rel="stylesheet" href="./styles/project.css">
-    <link rel="stylesheet" href="./styles/contact.css">
-    <link rel="stylesheet" href="./styles/anim.css">
-    <link rel="stylesheet" href="./styles/scroller.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <title>Afthab.in — Afthab Ansari, Full-Stack Developer</title>
+    <meta name="description" content="Afthab Ansari — Full-Stack Developer from Kerala, India, mixing tech with design.">
+    <!-- Mobile browser bar colour: keep in sync with --ink in styles/theme.css -->
+    <meta name="theme-color" content="#0b0b0a">
+    <link rel="preload" href="./ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./Panchang_Complete/Panchang_Complete/Fonts/WEB/fonts/Panchang-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles/theme.css">
+    <link rel="stylesheet" href="./styles/main.css">
+    <script>
+        // Runs before paint: JS flag + saved theme/accent, so the page never flashes the wrong colours.
+        (function () {
+            var r = document.documentElement;
+            r.classList.replace('no-js', 'js');
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light') r.dataset.theme = 'light';
+                var a = localStorage.getItem('accent');
+                if (a && a !== '0') r.style.setProperty('--accent-choice', 'var(--swatch-' + a + ')');
+            } catch (e) {}
+        })();
+    </script>
 </head>
 <body>
-    <div id="title" class="load">
-        <p></p>
-    </div>
-    <!-- <div class="theme">
-        <button type="button" class="invert-btn" onclick="document.body.classList.toggle('inverted')"><img class="icons" src="./icons/switch.png" alt=""></button>
-        <button type="button" class="invert-btn" onclick="document.body.classList.toggle('inverted')"><img class="icons" src="./icons/switch.png" alt=""></button>
-    </div> -->
-    <header class="inv">
-        <div class="navi">
-            <button id="pg" data-page="Welcome" class="pager">Home</button>
-            <button id="pg" data-page="About" class="pager"><span>About</span></button>
-            <button id="pg" data-page="Services" class="pager"><span>Services</span></button>
-            <button id="pg" data-page="Projects" class="pager"><span>Projects</span></button>
-            <button id="pg" data-page="Contact" class="pager"><span>Contact</span></button>
+
+    <!-- Preloader -->
+    <div class="loader" aria-hidden="true">
+        <div class="loader__top">
+            <span>Afthab Ansari</span>
+            <span>Kerala, India</span>
         </div>
+        <div class="loader__count"><span class="loader__num">0</span><sup>%</sup></div>
+        <div class="loader__bar"><span></span></div>
+    </div>
 
+    <div class="curtain" aria-hidden="true"><p class="curtain__label"></p></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="toast" role="status" aria-live="polite"></div>
 
+    <!-- Header -->
+    <header class="nav">
+        <a href="#home" class="nav__logo" data-page="Home" data-magnetic>
+            <span>AA</span><sup>©</sup>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+            <a href="#about" data-page="About" class="roll"><span data-text="About">About</span></a>
+            <a href="#services" data-page="Services" class="roll"><span data-text="Services">Services</span></a>
+            <a href="#projects" data-page="Projects" class="roll"><span data-text="Projects">Projects</span></a>
+            <a href="#contact" data-page="Contact" class="roll"><span data-text="Contact">Contact</span></a>
+        </nav>
+        <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span>
+        </button>
     </header>
-    <section class="home inv" id="home">
-        
-        <div id="expertise" class="expertise">
-            <p>Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender </p>
-        </div>
-        <div class="details">        
-            <p class="name" >Afthab Ansari</p>
-            <p>Developer</p>
-        </div>
-        <marquee class="expertise-marquee">
-            Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender Python React HTML CSS Java JavaScript Tailwind Django MySql Figma PhotoShop Blender 
-        </marquee>
-    </section>
-    <section class="about" id="about">
-        <div class="heading">
-            <p class="split">About</p>
-        </div>
-        <div class="hero-about">
-            <div class="punch">
-                <p>
-                    <span class="punchlines">Mixing tech with design.</span>
-                    <span class="punchlines">Posters, Logos, Web pages.</span>
-                    <span class="punchlines">Making every glance.</span>
-                    <span class="punchlines">Worth the moment.</span>
-                </p>
-            </div>
-            <h1>Journey</h1>
-            <div class="exp str">
-                <div class="exp-det">
-                    <div class="exp-place">
-                       <sup>01</sup><h2>Assistant</h2>
-                    </div>
-                    <div class="exp-year">
-                        <p>4 years</p>
-                    </div>
-                </div>
-                <p>Assist , maintain and communicate with the management</p>
 
-            </div>
-            <div class="exp str">
-                <div class="exp-det">
-                    <div class="exp-place">
-                       <sup>02</sup><h2>Intern</h2>
-                    </div>
-                    <div class="exp-year">
-                        <p>6 Months</p>
-                    </div>
-                    
-                </div>
-                <p>Observe , Interact and work with the system</p>
-            </div>
-            <div class="exp str">
-                <div class="exp-det">
-                    <div class="exp-place">
-                       <sup>03</sup><h2>Web Developer</h2>
-                    </div>
-                    <div class="exp-year">
-                        <p>1 Year</p>
-                    </div>
-                    
-                </div>
-                <p>Plan , design and create web apps based off demands and requests</p>
-            </div>
-            <div class="exp str">
-                <div class="exp-det">
-                    <div class="exp-place">
-                       <sup>04</sup><h2>Wrokflow Automation</h2>
-                    </div>
-                    <div class="exp-year">
-                        <p>1 Year</p>
-                    </div>
-                    
-                </div>
-                <p>Design workflow for automating products and daily tasks</p>
-            </div>
-            
-<!--             
-            <div class="skill-grid">
-                <div class="skill-card">
-                    <img class="icons" src="./icons/python.png" alt="">
-                    <h2>Python</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/javascript.png" alt="">
-                    <h2>JavaScript</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/java.png" alt="">
-                    <h2>java</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/react.png" alt="">
-                    <h2>React</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/html.png" alt="">
-                    <h2>Html</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/css.png" alt="">
-                    <h2>Css</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/tailwind.png" alt="">
-                    <h2>Tailwind</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/django.png" alt="">
-                    <h2>Django</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/mysql.png" alt="">
-                    <h2>MySql</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/figma.png" alt="">
-                    <h2>Figma</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/photoshop.png" alt="">
-                    <h2>Photoshop</h2>
-                </div>
-                <div class="skill-card">
-                    <img class="icons" src="./icons/blender.png" alt="">
-                    <h2>Blender</h2>
-                </div>
-            </div> -->
-        </div>
-    </section>
-    <section class="services" id="services">
-        <div class="heading">
-            <p class="split">Services</p>
-        </div>
-        <div class="serv-sec">
-            <h1>What I Do</h1>
-            <div class="srvc">
-                <div class="srvc-head ">
-                    <p>01</p>
-                </div>
-                <div class="srvc-dete">
-                    <div class="srvc-body">
-                        <h1>Web Development</h1>
-                        <p>Creating functional and engaging websites by combining design, structure, and interactivity. Involves planning the layout, building pages, adding features, and ensuring everything works smoothly across devices. From simple static sites to complex web apps, the focus is on delivering a seamless user experience that matches both the purpose and the audience.</p>
-                    </div>
-                    <div class="srvc-img">
-                        <img src="./images/web.jpg" alt="">
-                    </div>
-                </div>
-            </div>
-            <div class="srvc">
-                <div class="srvc-head">
-                    <p>02</p>
-                </div>
-                <div class="srvc-dete">
-                    <div class="srvc-body">
-                         <h1>UI / UX</h1>
-                        <p>Designing intuitive and visually appealing interfaces that make digital experiences smooth and enjoyable. Involves understanding user needs, creating wireframes and prototypes, and refining designs for clarity and usability. From apps to websites, the focus is on crafting experiences that are both functional and user-friendly.</p>
-                    </div>
-                    <div class="srvc-img">
-                        <img src="./images/ui/ux.jpg" alt="">
-                    </div>
-                </div>
-
-            </div>
-            <div class="srvc">
-                <div class="srvc-head">
-                    <p>03</p>
-                </div>
-                <div class="srvc-dete">
-                    <div class="srvc-body">
-                        <h1>Software Development</h1>
-                        <p>Building reliable and efficient software solutions tailored to specific needs. Involves analyzing requirements, writing clean code, testing for performance, and maintaining scalability. From simple tools to large-scale applications, the focus is on delivering solutions that solve real-world problems effectively.</p>
-                    </div>
-                    <div class="srvc-img">
-                        <img src="./images/software.jpg" alt="">
-                    </div>
-                </div>
-
-            </div>
-            <div class="srvc">
-                <div class="srvc-head">
-                    <p>04</p>
-                </div>
-                <div class="srvc-dete">
-                    <div class="srvc-body">
-                        <h1>Workflow Automation</h1>
-                        <p>Streamlining repetitive tasks and processes to save time and reduce errors. Involves integrating tools, setting up triggers, and creating smooth connections between different systems. From simple automations to complex workflows, the focus is on improving efficiency and productivity.</p>
-                    </div>
-                    <div class="srvc-img">
-                        <img src="./images/automation.jpg" alt="">
-                    </div>
-                </div>
-            </div>
-        <div class="srvc">
-            <div class="srvc-head">
-                <p>05</p>
-            </div>
-            <div class="srvc-dete">
-                <div class="srvc-body">
-                    <h1>Graphic Designing</h1>
-                    <p>Creating visuals that communicate ideas clearly and creatively. Involves working with colors, typography, and layouts to design posters, logos, and branding materials. From digital art to print-ready graphics, the focus is on making designs that are both impactful and memorable.</p>
-                </div>
-                <div class="srvc-img">
-                    <img src="./images/graphic.jpg" alt="">
-                </div>
-            </div>
-        </div>
-        <div class="srvc">
-            <div class="srvc-head ">
-                <p>06</p>
-            </div>
-            <div class="srvc-dete">
-                <div class="srvc-body">
-                    <h1>Teaching and Support</h1>
-                    <p>Helping others learn, grow, and solve problems with clarity and patience. Involves breaking down concepts, offering guidance, and providing solutions in a way that’s easy to understand. From beginners to advanced learners, the focus is on making knowledge accessible and empowering.</p>
-                </div>
-                <div class="srvc-img">
-                    <img src="./images/analyzer.png" alt="">
-                </div>
-            </div>
+    <!-- Theme + accent controls (colours for swatches live in styles/theme.css, section 5) -->
+    <div class="prefs">
+        <button class="prefs__btn prefs__theme" type="button" aria-label="Switch to light theme" aria-pressed="false">☀</button>
+        <button class="prefs__btn prefs__accent" type="button" aria-label="Choose accent colour" aria-expanded="false"><span class="prefs__chip"></span></button>
+        <div class="prefs__pop" role="group" aria-label="Accent colours">
+            <button class="swatch" type="button" data-swatch="0" style="--c: var(--acid-default)" aria-label="Default green" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="1" style="--c: var(--swatch-1)" aria-label="Blue" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="2" style="--c: var(--swatch-2)" aria-label="Orange" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="3" style="--c: var(--swatch-3)" aria-label="Pink" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="4" style="--c: var(--swatch-4)" aria-label="Yellow" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="5" style="--c: var(--swatch-5)" aria-label="Turquoise" aria-pressed="false"></button>
         </div>
     </div>
-    <!-- <div class="serv">
-                <div class="cards ">
-                    <img class="icons" src="./icons/webdev.png" alt="">
-                    <h3>Web Development</h3>
-                    <p>Create web apps with authentication and security</p>
-                </div>
-                <div class="cards">
-                    <img class="icons" src="./icons/webdes.png" alt="">
-                    <h2>UI/UX</h2>
-                    <p>Responsive, Interesting eyecatching designs</p>
-                    
-                </div>
-                <div class="cards">
-                    <img class="icons" src="./icons/software.png" alt="">
-                    <h3>Software development</h3>
-                    <p>Customizable, scalable and secure</p>
-                </div>
-                <div class="cards">
-                    <img class="icons" src="./icons/automation.png" alt="">
-                    <h2>Python Automation</h2>
-                    <p>Automate workflows and products</p>
-    
-                </div>
-                <div class="cards">
-                    <img class="icons" src="./icons/workflow.png" alt="">
-                    <h2>Graphic design</h2>
-                    <p>Logos, Graphics, Websites, Ad's</p>
-    
-                </div>
-                <div class="cards">
-                    <img class="icons" src="./icons/teach.png" alt="">
-                    <h2>Support</h2>
-                    <p>Training and support for the products</p>
-                </div>
-            </div> -->
+
+    <div class="menu" aria-hidden="true">
+        <nav class="menu__links" aria-label="Mobile">
+            <a href="#home" data-page="Home"><sup>00</sup>Home</a>
+            <a href="#about" data-page="About"><sup>01</sup>About</a>
+            <a href="#services" data-page="Services"><sup>02</sup>Services</a>
+            <a href="#projects" data-page="Projects"><sup>03</sup>Projects</a>
+            <a href="#contact" data-page="Contact"><sup>04</sup>Contact</a>
+        </nav>
+        <div class="menu__foot">
+            <a href="https://www.linkedin.com/in/afthab-in/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/afthab8990" target="_blank" rel="noopener">GitHub ↗</a>
         </div>
-    </section>
-    <section class="projects" id="projects">
-        <div class="heading">
-            <p class="split">Projects</p>
-        </div>
-        <div class="pro-sec">
-            <div class="pro-set" id="pro-col">
-                <div data-project="proj" id="pro" class="pro str">
-                    <sup>01</sup><h2>Project Manager</h2>
-                </div>
-                <div data-project="algo" id="pro" class="pro str">
-                    <sup>02</sup><h2>Algorithm Visualizer</h2>
-                </div>
-                <div data-project="pdf" id="pro" class="pro str">
-                     <sup>03</sup><h2>PDF Agent </h2>
-                </div>
-                <div data-project="idc" id="pro" class="pro str">
-                     <sup>04</sup><h2>ID Card Generator</h2>
-                </div>
-                <div data-project="tfb" id="pro" class="pro str">
-                     <sup>05</sup><h2>E-turf Booking</h2>
-                </div>
+    </div>
+
+    <main>
+        <!-- HERO -->
+        <section class="hero" id="home">
+            <!-- Stack grid revealed inside the cursor lens (built in main.js) -->
+            <div class="hero__mask" id="expertise" aria-hidden="true"><div class="skillgrid"></div></div>
+            <div class="hero__lens" aria-hidden="true"></div>
+
+            <div class="hero__meta">
+                <p class="hero__tag"><span class="dot"></span>Full-Stack Developer</p>
+                <p class="hero__tag">Kerala, India</p>
             </div>
-            <div class="pro-cont">
-                <div></div>
-                <div></div>
-                <div></div>
-    
-                <div id="pro-det">
-                    <div class="pro-about">
-                        <h2>Web App</h2>
-                        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Accusantium fugit pariatur vitae inventore cum repudiandae dicta voluptate voluptatum! Corporis, aliquam.</p>
+
+            <h1 class="hero__title" data-fit>
+                <span class="line"><span class="word">Afthab</span></span>
+                <span class="line line--indent"><span class="word">Ansari</span></span>
+            </h1>
+
+            <div class="hero__bottom">
+                <p class="hero__lede">Developer by day, designer at heart. Building things for the web that are fun to use and good to look at.</p>
+                <a href="#about" class="hero__scroll" data-page="About" data-magnetic aria-label="Scroll to about">
+                    <svg viewBox="0 0 100 100" class="hero__ring" aria-hidden="true">
+                        <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+                        <text><textPath href="#circ">scroll down • scroll down • scroll down • </textPath></text>
+                    </svg>
+                    <span class="hero__arrow">↓</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee__track">
+                <span>Full-Stack</span><i>✺</i><span>UI / UX</span><i>✺</i><span>Automation</span><i>✺</i><span>Design</span><i>✺</i><span>Games</span><i>✺</i><span>Movies</span><i>✺</i>
+                <span>Full-Stack</span><i>✺</i><span>UI / UX</span><i>✺</i><span>Automation</span><i>✺</i><span>Design</span><i>✺</i><span>Games</span><i>✺</i><span>Movies</span><i>✺</i>
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+        <section class="about" id="about">
+            <div class="tag"><span>01</span><span>About</span></div>
+
+            <h2 class="big-title split" data-fit data-fit-max="230">About</h2>
+
+            <p class="about__statement scrub">
+                Mixing tech with design: <span class="hl">apps, interfaces &amp; visuals</span> that make every glance worth the moment.
+            </p>
+
+            <ol class="about__list">
+                <li class="row reveal">
+                    <span class="row__num">01</span>
+                    <h3 class="row__title">Software Developer</h3>
+                    <p class="row__desc">Full-stack web apps and tools, from clean APIs to interfaces people actually enjoy using.</p>
+                    <span class="row__meta">Day job</span>
+                </li>
+                <li class="row reveal">
+                    <span class="row__num">02</span>
+                    <h3 class="row__title">Freelancer</h3>
+                    <p class="row__desc">Websites, interfaces, posters and logos for people who want their idea to stand out.</p>
+                    <span class="row__meta">On the side</span>
+                </li>
+                <li class="row reveal">
+                    <span class="row__num">03</span>
+                    <h3 class="row__title">Hobbyist</h3>
+                    <p class="row__desc">Video games, movies and tech. The worlds, stories and systems that keep me curious and end up in what I build.</p>
+                    <span class="row__meta">Always on</span>
+                </li>
+            </ol>
+
+            <div class="toolkit">
+                <div class="sub-head">
+                    <div class="fit-wrap"><h2 class="split" data-fit data-fit-max="150">Toolkit</h2></div>
+                    <p>The languages, frameworks and tools I reach for.</p>
+                </div>
+                <dl class="skills">
+                    <div class="skill reveal">
+                        <dt>Languages</dt>
+                        <dd><span>Python</span><span>TypeScript</span><span>JavaScript</span><span>Java</span><span>C</span><span>SQL</span><span>HTML</span><span>CSS</span><span>Linux</span></dd>
+                    </div>
+                    <div class="skill reveal">
+                        <dt>Frameworks</dt>
+                        <dd><span>React</span><span>Django</span><span>FastAPI</span><span>Flask</span><span>Node.js</span><span>Tailwind</span></dd>
+                    </div>
+                    <div class="skill reveal">
+                        <dt>Databases</dt>
+                        <dd><span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Pinecone</span></dd>
+                    </div>
+                    <div class="skill reveal">
+                        <dt>Tools</dt>
+                        <dd><span>Git</span><span>GitHub</span><span>Docker</span><span>AWS</span><span>LangChain</span><span>OpenCV</span><span>n8n</span><span>Postman</span></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- SERVICES -->
+        <section class="services" id="services">
+            <div class="tag"><span>02</span><span>Services</span></div>
+            <h2 class="big-title split" data-fit data-fit-max="230">What I&nbsp;Do</h2>
+
+            <div class="panels">
+                <article class="panel">
+                    <div class="panel__inner">
+                        <header class="panel__strip"><span class="panel__label">Full-Stack Development</span><span class="panel__num">01</span></header>
+                        <div class="panel__body">
+                            <h3><span class="nobr">Full-Stack</span> Development</h3>
+                            <div class="panel__foot">
+                                <ul class="tags"><li>React</li><li>TypeScript</li><li>FastAPI</li><li>Django</li><li>PostgreSQL</li></ul>
+                                <p>Scalable web applications end to end: REST APIs in Django or FastAPI, typed React front-ends, and solid databases underneath, shipped in Docker.</p>
+                            </div>
+                        </div>
+                        <div class="panel__shade"></div>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel__inner">
+                        <header class="panel__strip"><span class="panel__label">Software Development</span><span class="panel__num">02</span></header>
+                        <div class="panel__body">
+                            <h3>Software Development</h3>
+                            <div class="panel__foot">
+                                <ul class="tags"><li>Python</li><li>Java</li><li>Docker</li><li>AWS</li></ul>
+                                <p>Reliable software for rule-heavy business problems. Modernizing legacy systems, encoding complex logic, and keeping the numbers right.</p>
+                            </div>
+                        </div>
+                        <div class="panel__shade"></div>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel__inner">
+                        <header class="panel__strip"><span class="panel__label">AI &amp; Automation</span><span class="panel__num">03</span></header>
+                        <div class="panel__body">
+                            <h3>AI &amp; Automation</h3>
+                            <div class="panel__foot">
+                                <ul class="tags"><li>LangChain</li><li>Pinecone</li><li>n8n</li><li>OpenCV</li></ul>
+                                <p>AI-integrated tools and workflows: document agents with semantic search and contextual answers, plus automations that remove repetitive work.</p>
+                            </div>
+                        </div>
+                        <div class="panel__shade"></div>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel__inner">
+                        <header class="panel__strip"><span class="panel__label">UI / UX</span><span class="panel__num">04</span></header>
+                        <div class="panel__body">
+                            <h3>UI / UX</h3>
+                            <div class="panel__foot">
+                                <ul class="tags"><li>Figma</li><li>Tailwind</li><li>Prototypes</li></ul>
+                                <p>Interfaces that are intuitive and good to look at. Understanding user needs, wireframing and prototyping, then refining for clarity and usability.</p>
+                            </div>
+                        </div>
+                        <div class="panel__shade"></div>
+                    </div>
+                </article>
+                <article class="panel">
+                    <div class="panel__inner">
+                        <header class="panel__strip"><span class="panel__label">Graphic Design</span><span class="panel__num">05</span></header>
+                        <div class="panel__body">
+                            <h3>Graphic Design</h3>
+                            <div class="panel__foot">
+                                <ul class="tags"><li>Photoshop</li><li>Blender</li><li>Branding</li></ul>
+                                <p>Visuals that communicate ideas clearly. Colour, typography and layout for posters, logos and branding, from digital art to print-ready graphics.</p>
+                            </div>
+                        </div>
+                        <div class="panel__shade"></div>
+                    </div>
+                </article>
+                <div class="panels__end" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section class="projects" id="projects">
+            <div class="tag"><span>03</span><span>Projects</span></div>
+            <h2 class="big-title split" data-fit data-fit-max="230">Projects</h2>
+
+            <!-- Each item will later link to its own page: wrap or add an href when those pages exist. -->
+            <ul class="work">
+                <li class="work__item reveal" data-cursor="View">
+                    <span class="work__num">01</span>
+                    <h3 class="work__name">Payday Payroll System</h3>
+                    <span class="work__type">Internal Tool</span>
+                    <div class="work__info">
+                        <p>An internal payroll tool that calculates paychecks for employees, clients and client-based projects, built on a custom payroll engine with customizable templates.</p>
+                        <p class="work__stack">Python · FastAPI · React · Tailwind · Docker</p>
+                    </div>
+                </li>
+                <li class="work__item reveal" data-cursor="View">
+                    <span class="work__num">02</span>
+                    <h3 class="work__name">Project Manager</h3>
+                    <span class="work__type">Web Platform</span>
+                    <div class="work__info">
+                        <p>A platform for managing a team under a project. Leads assign and prioritize tasks while members track their work with time-cards.</p>
+                        <p class="work__stack">Next.js · PostgreSQL · Tailwind</p>
+                    </div>
+                </li>
+                <li class="work__item reveal" data-cursor="View">
+                    <span class="work__num">03</span>
+                    <h3 class="work__name">PDF Analyzer Agent</h3>
+                    <span class="work__type">AI Agent</span>
+                    <div class="work__info">
+                        <p>Stores PDFs and uses them as context to answer questions, keeping chat history for continuity. Built for document analysis, resume screening and website chatbots.</p>
+                        <p class="work__stack">Python · LangChain · Pinecone · FastAPI</p>
+                    </div>
+                </li>
+                <li class="work__item reveal" data-cursor="View">
+                    <span class="work__num">04</span>
+                    <h3 class="work__name">Algorithm Visualizer</h3>
+                    <span class="work__type">Web App</span>
+                    <div class="work__info">
+                        <p>An interactive web app that visually demonstrates basic sorting algorithms, making it easier to learn, compare and understand sorting logic step by step.</p>
+                    </div>
+                </li>
+                <li class="work__item reveal" data-cursor="View">
+                    <span class="work__num">05</span>
+                    <h3 class="work__name">ID Card Generator</h3>
+                    <span class="work__type">Web App</span>
+                    <div class="work__info">
+                        <p>Creates professional digital ID cards with customizable details, photos and layouts, for quick generation at organizations or events.</p>
+                    </div>
+                </li>
+                <li class="work__item reveal" data-cursor="View">
+                    <span class="work__num">06</span>
+                    <h3 class="work__name">Minecraft Mods</h3>
+                    <span class="work__type">Game Mods</span>
+                    <div class="work__info">
+                        <p>Experimenting with new ways to play: tinkering with Minecraft's systems to try out fresh mechanics, items and twists that make a familiar world feel new again.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <!-- Trailing boxes that follow the cursor (desktop only; filled by JS) -->
+            <div class="trail" aria-hidden="true">
+                <div class="trail__box trail__ghost"></div>
+                <div class="trail__box trail__ghost"></div>
+                <div class="trail__box trail__ghost"></div>
+                <div class="trail__box trail__card">
+                    <div class="trail__content">
+                        <div class="trail__head"><span class="trail__num"></span><span class="trail__type"></span></div>
+                        <h4 class="trail__name"></h4>
+                        <p class="trail__info"></p>
+                        <p class="trail__stack"></p>
                     </div>
                 </div>
             </div>
-        </div>
-        <div class="pro-modal" id="pro-modal">
-            <div class="pro-modal-content">
-                <button class="pro-modal-close" id="modal-close">&times;</button>
-                <div id="pro-modal-details">
-                    <h2>Web App</h2>
-                    <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit.</p>
+        </section>
+
+        <!-- CONTACT -->
+        <section class="contact" id="contact">
+            <div class="tag"><span>04</span><span>Contact</span></div>
+            <h2 class="contact__big" data-fit data-fit-max="170">
+                <span class="line"><span class="word">Let's build</span></span>
+                <span class="line"><span class="word">something.</span></span>
+            </h2>
+
+            <div class="contact__grid">
+                <div class="contact__side">
+                    <p class="contact__note">Have a project, a role or an idea? Drop a message, or reach me directly.</p>
+                    <a href="mailto:afthab.pblc@gmail.com" class="contact__mail" data-copy-email>afthab.pblc@gmail.com <span>↗</span></a>
+                    <p class="contact__loc">Based in Kerala, India</p>
                 </div>
+                <form class="form">
+                    <div class="field">
+                        <input type="text" id="name" placeholder=" " required>
+                        <label for="name">What's your name?</label>
+                    </div>
+                    <div class="field">
+                        <input type="email" id="email" placeholder=" " required>
+                        <label for="email">Your email</label>
+                    </div>
+                    <div class="field">
+                        <textarea id="message" rows="4" placeholder=" " required></textarea>
+                        <label for="message">Tell me about your project</label>
+                    </div>
+                    <button type="submit" class="btn" data-magnetic>
+                        <span class="btn__fill"></span>
+                        <span class="btn__text">Send it</span>
+                    </button>
+                </form>
             </div>
-        </div>
-    </section>
-    <section id="contact" class="contact">
-         <div class="heading">
-            <p class="split">Contact</p>
-        </div>
-        <div class="c-form">
-            <h1>Reach Me</h1>
-            <form>
-                <div class="form-group">
-                <label for="name">Name</label>
-                <input type="text" id="name" placeholder="Enter your name" required>
-                </div>
+        </section>
+    </main>
 
-                <div class="form-group">
-                <label for="email">Email</label>
-                <input type="email" id="email" placeholder="Enter your email" required>
-                </div>
-
-                <div class="form-group">
-                <label for="message">Message</label>
-                <textarea id="message" rows="5" placeholder="Write your message" required></textarea>
-                </div>
-
-                <button type="submit">Send Message</button>
-            </form>
-        </div>
-
-    </section>
-    <footer>
-        <div class="foot">
-
-            <div class="sect">
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer__cols">
+            <div>
+                <h4>/Sitemap</h4>
                 <ul>
-                    <h4>/Sitemap</h4>
-                    <li><button id="pg" data-page="Welcome" class="flow">Home</button></li>
-                    <li><button id="pg" data-page="About" class="flow">About</button></li>
-                    <li><button id="pg" data-page="Services" class="flow">Services</button></li>
-                    <li><button id="pg" data-page="Projects" class="flow">Projects</button></li>
-                    <li><button id="pg" data-page="Contact" class="flow">Contact</button></li>
+                    <li><a href="#home" data-page="Home" class="roll"><span data-text="Home">Home</span></a></li>
+                    <li><a href="#about" data-page="About" class="roll"><span data-text="About">About</span></a></li>
+                    <li><a href="#services" data-page="Services" class="roll"><span data-text="Services">Services</span></a></li>
+                    <li><a href="#projects" data-page="Projects" class="roll"><span data-text="Projects">Projects</span></a></li>
+                    <li><a href="#contact" data-page="Contact" class="roll"><span data-text="Contact">Contact</span></a></li>
                 </ul>
             </div>
-            <div class="soc">
+            <div>
+                <h4>/Socials</h4>
                 <ul>
-                    <h4>/Socials</h4>
-                    <li><a class="flow" href="https://www.linkedin.com/in/afthab-in/">Linkedin <span>&#8594</span> </a></li>
-                    <li><a class="flow" href="https://github.com/afthab8990">Github <span>&#8594</span></a></li>
-                    <li><a id="mailBtn" class="flow" href="">Mail <span>&#8594</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/afthab-in/" target="_blank" rel="noopener" class="roll"><span data-text="LinkedIn ↗">LinkedIn ↗</span></a></li>
+                    <li><a href="https://github.com/afthab8990" target="_blank" rel="noopener" class="roll"><span data-text="GitHub ↗">GitHub ↗</span></a></li>
+                    <li><a href="mailto:afthab.pblc@gmail.com" data-copy-email class="roll"><span data-text="Mail ↗">Mail ↗</span></a></li>
                 </ul>
             </div>
+            <a href="#home" class="footer__top" data-page="Home" data-magnetic aria-label="Back to top">↑</a>
         </div>
-        <div class="end" >
-            <p class="name">Afthab.in</p>
-            <p>© 2025. All rights reserved.</p>
+        <p class="footer__name" data-fit aria-label="Afthab.in">Afthab.in</p>
+        <div class="footer__end">
+            <p>© <span class="year"></span> Afthab Ansari. All rights reserved.</p>
+            <p>Designed &amp; built by Afthab.</p>
         </div>
     </footer>
-</body>
-<script>
-           const mailBtn = document.getElementById('mailBtn');
-        const emailAddress = 'afthab.pblc@gmail.com';
-        
-        mailBtn.addEventListener('click', function(e) {
-            e.preventDefault();
 
-            navigator.clipboard.writeText(emailAddress).then(function() {
-                alert('Email copied to clipboard!');
-            }).catch(function(err) {
-                console.error('Failed to copy: ', err);
-                alert('Failed to copy email');
-            });
-        });
-</script>
-<script src="./JavaScript/pages.js"></script>
-<script src="./JavaScript/project-loader.js"></script>
-<script src="./JavaScript/scroller.js"></script>
-<script src="./JavaScript/reveal.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
-<script src="anim.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="./JavaScript/main.js"></script>
+</body>
 </html>
