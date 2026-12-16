@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Afthab.in — Afthab Ansari, Full-Stack Developer</title>
+    <title>Afthab Ansari</title>
     <meta name="description" content="Afthab Ansari — Full-Stack Developer from Kerala, India, mixing tech with design.">
     <!-- Mobile browser bar colour: keep in sync with --ink in styles/theme.css -->
     <meta name="theme-color" content="#0b0b0a">
+    <link rel="icon" type="image/png" href="./icons/favicon.png">
+    <link rel="apple-touch-icon" href="./icons/favicon.png">
     <link rel="preload" href="./ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./Panchang_Complete/Panchang_Complete/Fonts/WEB/fonts/Panchang-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="./styles/theme.css">
@@ -21,6 +23,8 @@
                 if (t === 'light') r.dataset.theme = 'light';
                 var a = localStorage.getItem('accent');
                 if (a && a !== '0') r.style.setProperty('--accent-choice', 'var(--swatch-' + a + ')');
+                // back from a project page: skip the loader, show the curtain instead
+                if (sessionStorage.getItem('return')) r.classList.add('is-return');
             } catch (e) {}
         })();
     </script>
@@ -38,8 +42,13 @@
     </div>
 
     <div class="curtain" aria-hidden="true"><p class="curtain__label"></p></div>
+    <script>
+        // Label the curtain before first paint when coming back from a project page.
+        try { var rl = sessionStorage.getItem('return'); if (rl) document.querySelector('.curtain__label').textContent = rl; } catch (e) {}
+    </script>
     <div class="cursor" aria-hidden="true"><span class="cursor__label">View</span></div>
     <div class="grain" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
     <div class="toast" role="status" aria-live="polite"></div>
 
     <!-- Header -->
@@ -52,6 +61,7 @@
             <a href="#services" data-page="Services" class="roll"><span data-text="Services">Services</span></a>
             <a href="#projects" data-page="Projects" class="roll"><span data-text="Projects">Projects</span></a>
             <a href="#contact" data-page="Contact" class="roll"><span data-text="Contact">Contact</span></a>
+            <a href="./resume.pdf" download class="roll"><span data-text="Resume ↓">Resume ↓</span></a>
         </nav>
         <button class="nav__burger" aria-label="Open menu" aria-expanded="false">
             <span></span><span></span>
@@ -63,12 +73,13 @@
         <button class="prefs__btn prefs__theme" type="button" aria-label="Switch to light theme" aria-pressed="false">☀</button>
         <button class="prefs__btn prefs__accent" type="button" aria-label="Choose accent colour" aria-expanded="false"><span class="prefs__chip"></span></button>
         <div class="prefs__pop" role="group" aria-label="Accent colours">
+            <button class="swatch" type="button" data-swatch="2" style="--c: var(--swatch-2)" aria-label="Red" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="5" style="--c: var(--swatch-5)" aria-label="Orange" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="4" style="--c: var(--swatch-4)" aria-label="Yellow" aria-pressed="false"></button>
             <button class="swatch" type="button" data-swatch="0" style="--c: var(--acid-default)" aria-label="Default green" aria-pressed="false"></button>
             <button class="swatch" type="button" data-swatch="1" style="--c: var(--swatch-1)" aria-label="Blue" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="2" style="--c: var(--swatch-2)" aria-label="Orange" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="3" style="--c: var(--swatch-3)" aria-label="Pink" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="4" style="--c: var(--swatch-4)" aria-label="Yellow" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="5" style="--c: var(--swatch-5)" aria-label="Turquoise" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="6" style="--c: var(--swatch-6)" aria-label="Indigo" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="7" style="--c: var(--swatch-7)" aria-label="Violet" aria-pressed="false"></button>
         </div>
     </div>
 
@@ -83,6 +94,7 @@
         <div class="menu__foot">
             <a href="https://www.linkedin.com/in/afthab-in/" target="_blank" rel="noopener">LinkedIn ↗</a>
             <a href="https://github.com/afthab8990" target="_blank" rel="noopener">GitHub ↗</a>
+            <a href="./resume.pdf" download>Resume ↓</a>
         </div>
     </div>
 
@@ -94,8 +106,7 @@
             <div class="hero__lens" aria-hidden="true"></div>
 
             <div class="hero__meta">
-                <p class="hero__tag"><span class="dot"></span>Full-Stack Developer</p>
-                <p class="hero__tag">Kerala, India</p>
+                <p class="hero__tag"><span class="dot"></span>Kerala, India</p>
             </div>
 
             <h1 class="hero__title" data-fit>
@@ -105,13 +116,6 @@
 
             <div class="hero__bottom">
                 <p class="hero__lede">Developer by day, designer at heart. Building things for the web that are fun to use and good to look at.</p>
-                <a href="#about" class="hero__scroll" data-page="About" data-magnetic aria-label="Scroll to about">
-                    <svg viewBox="0 0 100 100" class="hero__ring" aria-hidden="true">
-                        <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-                        <text><textPath href="#circ">scroll down • scroll down • scroll down • </textPath></text>
-                    </svg>
-                    <span class="hero__arrow">↓</span>
-                </a>
             </div>
         </section>
 
@@ -260,11 +264,12 @@
             <div class="tag"><span>03</span><span>Projects</span></div>
             <h2 class="big-title split" data-fit data-fit-max="230">Projects</h2>
 
-            <!-- Each item will later link to its own page: wrap or add an href when those pages exist. -->
+            <!-- Each item opens project.html?p=<slug>; the content lives in JavaScript/projects-data.js -->
             <ul class="work">
                 <li class="work__item reveal" data-cursor="View">
+                    <a class="work__link" href="project.html?p=us-payroll" aria-label="View US Payroll Platform"></a>
                     <span class="work__num">01</span>
-                    <h3 class="work__name">Payday Payroll System</h3>
+                    <h3 class="work__name">US Payroll Platform</h3>
                     <span class="work__type">Internal Tool</span>
                     <div class="work__info">
                         <p>An internal payroll tool that calculates paychecks for employees, clients and client-based projects, built on a custom payroll engine with customizable templates.</p>
@@ -272,6 +277,7 @@
                     </div>
                 </li>
                 <li class="work__item reveal" data-cursor="View">
+                    <a class="work__link" href="project.html?p=project-manager" aria-label="View Project Manager"></a>
                     <span class="work__num">02</span>
                     <h3 class="work__name">Project Manager</h3>
                     <span class="work__type">Web Platform</span>
@@ -281,6 +287,7 @@
                     </div>
                 </li>
                 <li class="work__item reveal" data-cursor="View">
+                    <a class="work__link" href="project.html?p=pdf-analyzer" aria-label="View PDF Analyzer Agent"></a>
                     <span class="work__num">03</span>
                     <h3 class="work__name">PDF Analyzer Agent</h3>
                     <span class="work__type">AI Agent</span>
@@ -290,6 +297,7 @@
                     </div>
                 </li>
                 <li class="work__item reveal" data-cursor="View">
+                    <a class="work__link" href="project.html?p=algorithm-visualizer" aria-label="View Algorithm Visualizer"></a>
                     <span class="work__num">04</span>
                     <h3 class="work__name">Algorithm Visualizer</h3>
                     <span class="work__type">Web App</span>
@@ -298,6 +306,7 @@
                     </div>
                 </li>
                 <li class="work__item reveal" data-cursor="View">
+                    <a class="work__link" href="project.html?p=id-card-generator" aria-label="View ID Card Generator"></a>
                     <span class="work__num">05</span>
                     <h3 class="work__name">ID Card Generator</h3>
                     <span class="work__type">Web App</span>
@@ -306,6 +315,7 @@
                     </div>
                 </li>
                 <li class="work__item reveal" data-cursor="View">
+                    <a class="work__link" href="project.html?p=minecraft-mods" aria-label="View Minecraft Mods"></a>
                     <span class="work__num">06</span>
                     <h3 class="work__name">Minecraft Mods</h3>
                     <span class="work__type">Game Mods</span>
@@ -322,11 +332,13 @@
                 <div class="trail__box trail__ghost"></div>
                 <div class="trail__box trail__card">
                     <span class="trail__cta">Click to view <span>↗</span></span>
-                    <div class="trail__content">
-                        <div class="trail__head"><span class="trail__num"></span><span class="trail__type"></span></div>
-                        <h4 class="trail__name"></h4>
-                        <p class="trail__info"></p>
-                        <p class="trail__stack"></p>
+                    <div class="trail__pages">
+                        <div class="trail__content">
+                            <div class="trail__head"><span class="trail__num"></span><span class="trail__type"></span></div>
+                            <h4 class="trail__name"></h4>
+                            <p class="trail__info"></p>
+                            <p class="trail__stack"></p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -344,6 +356,16 @@
                 <div class="contact__side">
                     <p class="contact__note">Have a project, a role or an idea? Drop a message, or reach me directly.</p>
                     <a href="mailto:afthab.pblc@gmail.com" class="contact__mail" data-copy-email>afthab.pblc@gmail.com <span>↗</span></a>
+                    <a href="./resume.pdf" download class="cv-cta" aria-label="Download resume (PDF)">
+                        <span class="cv-cta__fill" aria-hidden="true"></span>
+                        <span class="cv-cta__top"><span>Resume</span><span>PDF · 2 pages</span></span>
+                        <span class="cv-cta__punch">Wanna hire?</span>
+                        <span class="cv-cta__sub">Feel free to download my resume and see what I can bring to your team.</span>
+                        <span class="cv-cta__bar">
+                            <span class="cv-cta__label">Download resume</span>
+                            <span class="cv-cta__arrow" aria-hidden="true"><span>↓</span></span>
+                        </span>
+                    </a>
                     <p class="contact__loc">Based in Kerala, India</p>
                 </div>
                 <form class="form">
@@ -387,6 +409,7 @@
                     <li><a href="https://www.linkedin.com/in/afthab-in/" target="_blank" rel="noopener" class="roll"><span data-text="LinkedIn ↗">LinkedIn ↗</span></a></li>
                     <li><a href="https://github.com/afthab8990" target="_blank" rel="noopener" class="roll"><span data-text="GitHub ↗">GitHub ↗</span></a></li>
                     <li><a href="mailto:afthab.pblc@gmail.com" data-copy-email class="roll"><span data-text="Mail ↗">Mail ↗</span></a></li>
+                    <li><a href="./resume.pdf" download class="roll"><span data-text="Resume ↓">Resume ↓</span></a></li>
                 </ul>
             </div>
             <a href="#home" class="footer__top" data-page="Home" data-magnetic aria-label="Back to top">↑</a>
@@ -402,6 +425,7 @@
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="./JavaScript/prefs.js"></script>
     <script src="./JavaScript/main.js"></script>
 </body>
 </html>

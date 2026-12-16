@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project — Afthab Ansari</title>
+    <meta name="description" content="A project by Afthab Ansari, Full-Stack Developer.">
+    <!-- Mobile browser bar colour: keep in sync with --ink in styles/theme.css -->
+    <meta name="theme-color" content="#0b0b0a">
+    <link rel="icon" type="image/png" href="./icons/favicon.png">
+    <link rel="apple-touch-icon" href="./icons/favicon.png">
+    <link rel="preload" href="./ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./Panchang_Complete/Panchang_Complete/Fonts/WEB/fonts/Panchang-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./styles/theme.css">
+    <link rel="stylesheet" href="./styles/main.css">
+    <script>
+        // Same as index.html: theme/accent before paint.
+        (function () {
+            var r = document.documentElement;
+            r.classList.replace('no-js', 'js');
+            try {
+                var t = localStorage.getItem('theme');
+                if (t === 'light') r.dataset.theme = 'light';
+                var a = localStorage.getItem('accent');
+                if (a && a !== '0') r.style.setProperty('--accent-choice', 'var(--swatch-' + a + ')');
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body class="page-project">
+
+    <!-- Starts covering the page and lifts away (project.js) -->
+    <div class="curtain is-cover" aria-hidden="true"><p class="curtain__label"></p></div>
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="progress" aria-hidden="true"></div>
+
+    <header class="nav">
+        <a href="index.html#home" class="nav__logo" data-label="Welcome">
+            <span>AA</span><sup>©</sup>
+        </a>
+        <nav class="nav__links" aria-label="Primary">
+            <a href="index.html#about" class="roll" data-label="About"><span data-text="About">About</span></a>
+            <a href="index.html#services" class="roll" data-label="Services"><span data-text="Services">Services</span></a>
+            <a href="index.html#projects" class="roll" data-label="Projects"><span data-text="Projects">Projects</span></a>
+            <a href="index.html#contact" class="roll" data-label="Contact"><span data-text="Contact">Contact</span></a>
+            <a href="./resume.pdf" download class="roll"><span data-text="Resume ↓">Resume ↓</span></a>
+        </nav>
+    </header>
+
+    <div class="prefs">
+        <button class="prefs__btn prefs__theme" type="button" aria-label="Switch to light theme" aria-pressed="false">☀</button>
+        <button class="prefs__btn prefs__accent" type="button" aria-label="Choose accent colour" aria-expanded="false"><span class="prefs__chip"></span></button>
+        <div class="prefs__pop" role="group" aria-label="Accent colours">
+            <button class="swatch" type="button" data-swatch="2" style="--c: var(--swatch-2)" aria-label="Red" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="5" style="--c: var(--swatch-5)" aria-label="Orange" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="4" style="--c: var(--swatch-4)" aria-label="Yellow" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="0" style="--c: var(--acid-default)" aria-label="Default green" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="1" style="--c: var(--swatch-1)" aria-label="Blue" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="6" style="--c: var(--swatch-6)" aria-label="Indigo" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="7" style="--c: var(--swatch-7)" aria-label="Violet" aria-pressed="false"></button>
+        </div>
+    </div>
+
+    <!-- Filled from JavaScript/projects-data.js by project.js -->
+    <main class="pj">
+        <section class="pj__hero">
+            <a href="index.html#projects" class="tag pj__back" data-label="Projects"><span>←</span><span>All projects</span></a>
+            <p class="pj__eyebrow"><span class="pj__num"></span><span class="pj__type"></span></p>
+            <h1 class="pj__title"><span class="line"><span class="word"></span></span></h1>
+            <p class="pj__summary"></p>
+            <dl class="pj__meta">
+                <div><dt>Year</dt><dd class="pj__year"></dd></div>
+                <div><dt>Role</dt><dd class="pj__role"></dd></div>
+                <div><dt>Stack</dt><dd class="pj__stack"></dd></div>
+            </dl>
+        </section>
+
+        <figure class="pj__cover"></figure>
+
+        <section class="pj__body">
+            <ol class="pj__sections"></ol>
+        </section>
+
+        <section class="pj__gallery" aria-label="Gallery"></section>
+
+        <a class="pj__next" href="#">
+            <span class="pj__next-label">Next project</span>
+            <span class="pj__next-name"></span>
+            <span class="pj__next-arrow" aria-hidden="true">→</span>
+        </a>
+    </main>
+
+    <footer class="footer pj__footer">
+        <div class="footer__end">
+            <p>© <span class="year"></span> Afthab Ansari. All rights reserved.</p>
+            <p><a href="index.html#contact" data-label="Contact">Have a project? Get in touch ↗</a></p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+    <script src="./JavaScript/prefs.js"></script>
+    <script src="./JavaScript/projects-data.js"></script>
+    <script src="./JavaScript/project.js"></script>
+</body>
+</html>

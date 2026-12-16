@@ -68,6 +68,9 @@
     --footer-bg:     var(--ink);
     --footer-text:   var(--bone);
 
+    /* accent-as-text inside the Services section (light bg in dark theme) */
+    --services-accent-text: color-mix(in srgb, var(--acid) 45%, var(--ink));
+
     /* sticky section tag (top-left pill) */
     --tag-bg:   var(--acid);
     --tag-text: var(--ink);
@@ -105,17 +108,23 @@
 
     --footer-bg:   var(--bone-2);
     --footer-text: var(--ink);
+
+    --services-accent-text: var(--acid);
 }
 
 /* ---------- 5. ACCENT OPTIONS ----------
    Swatches in the colour picker. Swatch 0 is always --acid-default.
    Change these values freely; to add/remove one, also add/remove its
-   button in index.html (class="swatch" data-swatch="N"). */
+   button in index.html AND project.html (class="swatch" data-swatch="N").
+   The buttons are ordered as a colour band (red → violet);
+   the numbers only identify the saved choice. */
 :root {
     --swatch-1: #2c6fff;   /* electric blue */
-    --swatch-2: #f24100;   /* signal orange */
-    --swatch-3: #ff4fa3;   /* hot pink */
+    --swatch-2: #f11313;   /* blood red */
+    --swatch-3: var(--acid-default);   /* was pink (removed): old saved picks fall back to the default */
     --swatch-4: #fbff00;   /* yellow */
-    --swatch-5: #18af6b;   /* turquoise */
+    --swatch-5: #ff7a00;   /* orange */
+    --swatch-6: #1600db;   /* indigo (light enough for dark text on it) */
+    --swatch-7: #7a1ccc;   /* violet */
 }
 

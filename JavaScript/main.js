@@ -46,68 +46,7 @@
         toast('Opening your mail app…');
     });
 
-    /* ---------- Theme & accent ----------
-       Saved in localStorage; applied before paint by the script in <head>. */
-    const prefs = $('.prefs');
-    const themeBtn = $('.prefs__theme');
-    const accentBtn = $('.prefs__accent');
-    const swatches = $$('.swatch');
-    const metaTheme = $('meta[name="theme-color"]');
-    const save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } };
-
-    function syncThemeUI() {
-        const light = root.dataset.theme === 'light';
-        themeBtn.textContent = light ? '☾' : '☀';
-        themeBtn.setAttribute('aria-pressed', light);
-        themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-        metaTheme.setAttribute('content', getComputedStyle(root).getPropertyValue('--page-bg').trim());
-    }
-    function syncAccentUI() {
-        let current = '0';
-        try { current = localStorage.getItem('accent') || '0'; } catch (e) { /* ignore */ }
-        swatches.forEach((sw) => sw.setAttribute('aria-pressed', sw.dataset.swatch === current));
-    }
-    function crossFade() {
-        root.classList.add('theme-anim');
-        clearTimeout(crossFade.t);
-        crossFade.t = setTimeout(() => root.classList.remove('theme-anim'), 500);
-    }
-
-    themeBtn.addEventListener('click', () => {
-        crossFade();
-        const light = root.dataset.theme !== 'light';
-        if (light) root.dataset.theme = 'light';
-        else delete root.dataset.theme;
-        save('theme', light ? 'light' : 'dark');
-        syncThemeUI();
-    });
-
-    // The picker closes itself after 5s; picking a colour or hovering it restarts the timer.
-    let popTimer;
-    function setPop(open) {
-        prefs.classList.toggle('is-open', open);
-        accentBtn.setAttribute('aria-expanded', open);
-        clearTimeout(popTimer);
-        if (open) popTimer = setTimeout(() => setPop(false), 5000);
-    }
-    $('.prefs__pop').addEventListener('pointerenter', () => { if (prefs.classList.contains('is-open')) setPop(true); });
-    accentBtn.addEventListener('click', (e) => { e.stopPropagation(); setPop(!prefs.classList.contains('is-open')); });
-    document.addEventListener('click', (e) => { if (!prefs.contains(e.target)) setPop(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setPop(false); });
-
-    swatches.forEach((sw) => {
-        sw.addEventListener('click', () => {
-            crossFade();
-            const n = sw.dataset.swatch;
-            if (n === '0') root.style.removeProperty('--accent-choice');
-            else root.style.setProperty('--accent-choice', `var(--swatch-${n})`);
-            save('accent', n);
-            syncAccentUI();
-            setPop(true);   // restart the 5s auto-close
-        });
-    });
-    syncThemeUI();
-    syncAccentUI();
+    // Theme & accent controls live in prefs.js (shared with project.html).
 
     // If GSAP failed to load (offline / CDN blocked) show the static page.
     if (!window.gsap || !window.ScrollTrigger) {
@@ -177,15 +116,50 @@
 
     /* ---------- Preloader + intro ---------- */
     const heroWords = $$('.hero__title .word');
-    const heroFade = $$('.hero__meta, .hero__lede, .hero__scroll');
+    const heroFade = $$('.hero__meta, .hero__lede');
 
     gsap.set(heroWords, { yPercent: 115 });
     gsap.set(heroFade, { autoAlpha: 0, y: 20 });
 
+    // Scroll-linked hero animations must be created only after the intro has
+    // shown the hero; otherwise they record "hidden" as their start state.
+    let introDone = false;
+    let afterIntro = () => {};
     function intro() {
-        gsap.timeline()
+        gsap.timeline({ onComplete: () => { introDone = true; afterIntro(); } })
             .to(heroWords, { yPercent: 0, duration: 1.4, ease: 'expo.out', stagger: 0.12 })
             .to(heroFade, { autoAlpha: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.08 }, '-=1');
+    }
+
+    // Set by project.js when leaving a project page (link or browser Back).
+    let returnLabel = null;
+    try { returnLabel = sessionStorage.getItem('return'); sessionStorage.removeItem('return'); } catch (e) { /* ignore */ }
+    const RETURN_TARGETS = { Welcome: '#home', About: '#about', Services: '#services', Projects: '#projects', Contact: '#contact' };
+
+    // Back from a project: no loader. The curtain (already covering, see index.html)
+    // shows the section name, the page jumps there, and the curtain lifts.
+    async function runReturn() {
+        $('.loader').remove();
+        if (lenis) lenis.stop();
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        await document.fonts.ready;
+        fit();
+        const target = (location.hash.length > 1 && $(location.hash)) || $(RETURN_TARGETS[returnLabel] || '#projects');
+        gsap.set(heroWords, { yPercent: 0 });
+        gsap.set(heroFade, { autoAlpha: 1, y: 0 });
+        introDone = true;
+        afterIntro();
+        ScrollTrigger.refresh();
+        scrollTo(target);
+        gsap.timeline({
+            onComplete: () => {
+                root.classList.remove('is-return');
+                if (lenis) lenis.start();
+                ScrollTrigger.refresh();
+            },
+        })
+            .to(curtainLabel, { yPercent: -60, autoAlpha: 0, duration: 0.45, ease: 'power3.in' }, 0.2)
+            .to(curtain, { yPercent: -100, duration: 0.9, ease: 'expo.inOut' }, '-=0.2');
     }
 
     async function runLoader() {
@@ -221,7 +195,8 @@
             .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=0.15')
             .add(intro, '-=0.55');
     }
-    runLoader();
+    if (returnLabel && root.classList.contains('is-return')) runReturn();
+    else runLoader();
 
     let resizeTimer;
     addEventListener('resize', () => {
@@ -229,7 +204,9 @@
         resizeTimer = setTimeout(() => { fit(); ScrollTrigger.refresh(); }, 150);
     });
 
-    /* ---------- Nav: hide on scroll down ---------- */
+    /* ---------- Nav: hide on scroll down (+ accent progress bar) ---------- */
+    const progressBar = $('.progress');
+    const setProgress = progressBar ? gsap.quickSetter(progressBar, 'scaleX') : () => {};
     const nav = $('.nav');
     let lastY = 0;
     ScrollTrigger.create({
@@ -237,6 +214,7 @@
         end: 'max',
         onUpdate: (self) => {
             const y = self.scroll();
+            setProgress(self.progress);
             if (body.classList.contains('menu-open')) return;
             // body.nav-hidden also lifts the sticky section tags into the freed space
             body.classList.toggle('nav-hidden', y > lastY && y > 200);
@@ -260,7 +238,7 @@
     const curtain = $('.curtain');
     const curtainLabel = $('.curtain__label');
     let navigating = false;
-    gsap.set(curtain, { yPercent: 100, visibility: 'visible' });
+    gsap.set(curtain, { yPercent: root.classList.contains('is-return') ? 0 : 100, visibility: 'visible' });
     $$('a[data-page]').forEach((link) => {
         link.addEventListener('click', (e) => {
             const target = $(link.getAttribute('href'));
@@ -421,8 +399,10 @@
         hoverHandlers.push((el) => {
             // Projects show a "Click to view" label on the trailing card instead of a cursor bubble.
             const view = el && el.closest('[data-cursor]');
+            const pref = el && el.closest('.prefs');      // blending would invert the swatch colours
             const link = el && el.closest('a, button, [data-magnetic], input, textarea');
-            cursor.classList.toggle('is-link', !view && !!link);
+            cursor.classList.toggle('is-pref', !!pref);
+            cursor.classList.toggle('is-link', !view && !pref && !!link);
         });
     }
 
@@ -433,18 +413,23 @@
         const boxes = $$('.trail__box', trail);          // 3 ghosts, then the card (on top)
         const card = boxes[boxes.length - 1];
         const ghosts = boxes.slice(0, -1);
+        // original feel: the ghosts lag behind (trail stretches out while moving,
+        // gathers back into a stack when the cursor stops)
         const speeds = reduced ? [1, 1, 1, 1] : [0.06, 0.09, 0.13, 0.2];
         const offsets = [-18, -12, -6, 0];              // stacked-layer offset, like the original design
         const pts = boxes.map(() => ({ x: mouse.x, y: mouse.y }));
         const setters = boxes.map((b) => gsap.quickSetter(b, 'css'));
-        const content = $('.trail__content', card);
-        const f = {
-            num: $('.trail__num', card),
-            type: $('.trail__type', card),
-            name: $('.trail__name', card),
-            info: $('.trail__info', card),
-            stack: $('.trail__stack', card),
-        };
+        const pages = $('.trail__pages', card);
+        let content = $('.trail__content', card);
+        const pageTpl = content.cloneNode(true);       // clean, empty page (no inline animation styles)
+        const fields = (c) => ({
+            num: $('.trail__num', c),
+            type: $('.trail__type', c),
+            name: $('.trail__name', c),
+            info: $('.trail__info', c),
+            stack: $('.trail__stack', c),
+        });
+        let f = fields(content);
         let current = null;
         let shown = false;
         let rot = 0;
@@ -478,8 +463,34 @@
                 return;
             }
             item.classList.add('is-active');
-            fill(item);
-            if (!reduced) gsap.fromTo(content, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.45, ease: 'expo.out', overwrite: true });
+            if (shown && !reduced) {
+                // "Pull the next page": a fresh page slides up over the old one, quickly.
+                // Moving fast: drop any page still leaving and settle the current one
+                // first, so pages never stack up, grow the box, or inherit half a tween.
+                $$('.trail__content', pages).forEach((n) => {
+                    if (n === content) return;
+                    gsap.killTweensOf(n);
+                    n.remove();
+                });
+                gsap.killTweensOf(content);
+                gsap.set(content, { clearProps: 'transform,opacity,visibility' });
+                content.classList.remove('is-entering');
+                const old = content;
+                old.classList.add('is-leaving');
+                const next = pageTpl.cloneNode(true);
+                next.classList.add('is-entering');
+                pages.appendChild(next);
+                content = next;
+                f = fields(content);
+                fill(item);
+                gsap.to(old, { yPercent: -18, autoAlpha: 0.4, duration: 0.26, ease: 'power2.out', onComplete: () => old.remove() });
+                gsap.fromTo(next, { yPercent: 100 }, {
+                    yPercent: 0, duration: 0.26, ease: 'power3.out',
+                    onComplete: () => next.classList.remove('is-entering'),
+                });
+            } else {
+                fill(item);
+            }
             if (!shown) {
                 shown = true;
                 gsap.to(trail, { autoAlpha: 1, duration: 0.25, overwrite: true });
@@ -506,6 +517,28 @@
         });
     }
 
+    /* ---------- Projects: open the project page behind the curtain ---------- */
+    $$('.work__link').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            if (reduced || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+            e.preventDefault();
+            if (navigating) return;
+            navigating = true;
+            curtainLabel.textContent = $('.work__name', link.closest('.work__item')).textContent;
+            gsap.timeline({ onComplete: () => { location.href = link.href; } })
+                .set(curtain, { yPercent: 100 })
+                .set(curtainLabel, { yPercent: 60, autoAlpha: 0 })
+                .to(curtain, { yPercent: 0, duration: 0.7, ease: 'expo.inOut' })
+                .to(curtainLabel, { yPercent: 0, autoAlpha: 1, duration: 0.5, ease: 'expo.out' }, '-=0.25');
+        });
+    });
+    // Coming back with the browser's Back button: lift the curtain again.
+    addEventListener('pageshow', (e) => {
+        if (!e.persisted) return;
+        navigating = false;
+        gsap.to(curtain, { yPercent: -100, duration: 0.8, ease: 'expo.inOut' });
+    });
+
     if (reduced) return; // everything below is decorative motion
     document.fonts.ready.then(() => {
 
@@ -515,11 +548,17 @@
         ease: 'none',
         scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true },
     });
-    gsap.to('.hero__meta, .hero__bottom', {
-        autoAlpha: 0,
-        ease: 'none',
-        scrollTrigger: { trigger: hero, start: 'top top', end: '60% top', scrub: true },
-    });
+    // Fade each piece itself (not .hero__bottom): opacity on a parent would
+    // isolate the lede's mix-blend-mode and turn it plain white.
+    const heroScrollFade = () => gsap.fromTo('.hero__meta, .hero__lede',
+        { autoAlpha: 1 },
+        {
+            autoAlpha: 0,
+            ease: 'none',
+            scrollTrigger: { trigger: hero, start: 'top top', end: '60% top', scrub: true },
+        });
+    if (introDone) heroScrollFade();
+    else afterIntro = heroScrollFade;
 
     /* ---------- Marquee with scroll velocity ---------- */
     const track = $('.marquee__track');
