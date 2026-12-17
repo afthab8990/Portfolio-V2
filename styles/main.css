@@ -568,7 +568,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
     border-top: 1px solid var(--line);
     overflow: hidden;
     isolation: isolate;
-    transition: color 0.2s var(--ease);
+    transition: color 0.2s var(--ease-out);
 }
 .row:last-child { border-bottom: 1px solid var(--line); }
 .row::before {
