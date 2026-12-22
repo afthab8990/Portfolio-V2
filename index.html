@@ -6,13 +6,13 @@
     <title>Afthab Ansari</title>
     <meta name="description" content="Afthab Ansari — Full-Stack Developer from Kerala, India, mixing tech with design.">
     <!-- Mobile browser bar colour: keep in sync with --ink in styles/theme.css -->
-    <meta name="theme-color" content="#0b0b0a">
+    <meta name="theme-color" content="#0c0e09">
     <link rel="icon" type="image/png" href="./icons/favicon.png">
     <link rel="apple-touch-icon" href="./icons/favicon.png">
-    <link rel="preload" href="./ClashDisplay_Complete/Fonts/WEB/fonts/ClashDisplay-Semibold.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="./Panchang_Complete/Panchang_Complete/Fonts/WEB/fonts/Panchang-Extrabold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/peace-walker/Peace%20Walker.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="./styles/theme.css">
     <link rel="stylesheet" href="./styles/main.css">
+    <link rel="stylesheet" href="./styles/pw.css">
     <script>
         // Runs before paint: JS flag + saved theme/accent, so the page never flashes the wrong colours.
         (function () {
@@ -73,13 +73,13 @@
         <button class="prefs__btn prefs__theme" type="button" aria-label="Switch to light theme" aria-pressed="false">☀</button>
         <button class="prefs__btn prefs__accent" type="button" aria-label="Choose accent colour" aria-expanded="false"><span class="prefs__chip"></span></button>
         <div class="prefs__pop" role="group" aria-label="Accent colours">
-            <button class="swatch" type="button" data-swatch="2" style="--c: var(--swatch-2)" aria-label="Red" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="5" style="--c: var(--swatch-5)" aria-label="Orange" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="4" style="--c: var(--swatch-4)" aria-label="Yellow" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="0" style="--c: var(--acid-default)" aria-label="Default green" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="1" style="--c: var(--swatch-1)" aria-label="Blue" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="6" style="--c: var(--swatch-6)" aria-label="Indigo" aria-pressed="false"></button>
-            <button class="swatch" type="button" data-swatch="7" style="--c: var(--swatch-7)" aria-label="Violet" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="2" style="--c: var(--swatch-2)" aria-label="Alert red" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="0" style="--c: var(--acid-default)" aria-label="Default amber" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="4" style="--c: var(--swatch-4)" aria-label="Signal yellow" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="5" style="--c: var(--swatch-5)" aria-label="Night-vision green" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="1" style="--c: var(--swatch-1)" aria-label="Sonar cyan" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="6" style="--c: var(--swatch-6)" aria-label="Radio blue" aria-pressed="false"></button>
+            <button class="swatch" type="button" data-swatch="7" style="--c: var(--swatch-7)" aria-label="Sand" aria-pressed="false"></button>
         </div>
     </div>
 
@@ -104,12 +104,14 @@
             <!-- Stack grid revealed inside the cursor lens (built in main.js) -->
             <div class="hero__mask" id="expertise" aria-hidden="true"><div class="skillgrid"></div></div>
             <div class="hero__lens" aria-hidden="true"></div>
+            <div class="hero__frame" aria-hidden="true"></div>
 
             <div class="hero__meta">
                 <p class="hero__tag"><span class="dot"></span>Kerala, India</p>
+                <p class="hero__status">Status <b>Available</b></p>
             </div>
 
-            <h1 class="hero__title" data-fit>
+            <h1 class="hero__title" data-fit data-fit-max="230">
                 <span class="line"><span class="word">Afthab</span></span>
                 <span class="line line--indent"><span class="word">Ansari</span></span>
             </h1>
@@ -122,14 +124,14 @@
         <!-- MARQUEE -->
         <div class="marquee" aria-hidden="true">
             <div class="marquee__track">
-                <span>Full-Stack</span><i>✺</i><span>UI / UX</span><i>✺</i><span>Automation</span><i>✺</i><span>Design</span><i>✺</i><span>Games</span><i>✺</i><span>Movies</span><i>✺</i>
-                <span>Full-Stack</span><i>✺</i><span>UI / UX</span><i>✺</i><span>Automation</span><i>✺</i><span>Design</span><i>✺</i><span>Games</span><i>✺</i><span>Movies</span><i>✺</i>
+                <span>Full-Stack</span><i aria-hidden="true"></i><span>UI / UX</span><i aria-hidden="true"></i><span>Automation</span><i aria-hidden="true"></i><span>Design</span><i aria-hidden="true"></i><span>Games</span><i aria-hidden="true"></i><span>Movies</span><i aria-hidden="true"></i>
+                <span>Full-Stack</span><i aria-hidden="true"></i><span>UI / UX</span><i aria-hidden="true"></i><span>Automation</span><i aria-hidden="true"></i><span>Design</span><i aria-hidden="true"></i><span>Games</span><i aria-hidden="true"></i><span>Movies</span><i aria-hidden="true"></i>
             </div>
         </div>
 
         <!-- ABOUT -->
         <section class="about" id="about">
-            <div class="tag"><span>01</span><span>About</span></div>
+            <div class="tag"><span>01</span><span>About</span><span class="tag__sub">Staff file</span></div>
 
             <h2 class="big-title split" data-fit data-fit-max="230">About</h2>
 
@@ -186,7 +188,7 @@
 
         <!-- SERVICES -->
         <section class="services" id="services">
-            <div class="tag"><span>02</span><span>Services</span></div>
+            <div class="tag"><span>02</span><span>Services</span><span class="tag__sub">R&amp;D</span></div>
             <h2 class="big-title split" data-fit data-fit-max="230">What I&nbsp;Do</h2>
 
             <div class="panels">
@@ -261,7 +263,7 @@
 
         <!-- PROJECTS -->
         <section class="projects" id="projects">
-            <div class="tag"><span>03</span><span>Projects</span></div>
+            <div class="tag"><span>03</span><span>Projects</span><span class="tag__sub">Ops log</span></div>
             <h2 class="big-title split" data-fit data-fit-max="230">Projects</h2>
 
             <!-- Each item opens project.html?p=<slug>; the content lives in JavaScript/projects-data.js -->
@@ -346,7 +348,7 @@
 
         <!-- CONTACT -->
         <section class="contact" id="contact">
-            <div class="tag"><span>04</span><span>Contact</span></div>
+            <div class="tag"><span>04</span><span>Contact</span><span class="tag__sub">Comms</span></div>
             <h2 class="contact__big" data-fit data-fit-max="170">
                 <span class="line"><span class="word">Let's build</span></span>
                 <span class="line"><span class="word">something.</span></span>

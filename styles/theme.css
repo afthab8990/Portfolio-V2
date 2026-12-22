@@ -21,14 +21,18 @@
 
 :root {
     /* ---------- 1. CORE PALETTE ---------- */
-    --ink:   #0b0b0a;   /* main dark: page background, dark text on light areas */
-    --ink-2: #161614;   /* slightly lighter dark: alternate panels */
-    --bone:  #efebe3;   /* main light: text on dark, light sections */
-    --bone-2: #e2ddd2;  /* slightly darker light: alternate panels in light theme */
-    --acid-default: #2dff03;   /* default accent: highlights, loader, contact, hovers */
+    /* Field-terminal palette: olive-black screen, sand text, amber signal */
+    --ink:   #0c0e09;   /* main dark: page background, dark text on light areas */
+    --ink-2: #171a11;   /* panel dark: alternate panels */
+    --ink-3: #21261a;   /* raised panel / header strips */
+    --olive: #4f5a36;   /* frame lines, gauge tracks */
+    --bone:  #e6dcb8;   /* main light: sand text on dark */
+    --bone-2: #cfc39c;  /* darker sand: alternate panels in light theme */
+    --acid-default: #f2a516;   /* default accent: amber signal */
     /* the active accent = the visitor's pick from section 5, else the default */
     --acid: var(--accent-choice, var(--acid-default));
-    --muted: #8b887f;   /* secondary text */
+    --muted: #8e8a6c;   /* secondary text: faded khaki */
+    --ok:    #9ccc3c;   /* status green for gauges / online dots */
 
     /* ---------- 2. DERIVED (auto) ---------- */
     --line:        color-mix(in srgb, var(--page-text) 14%, transparent);  /* hairlines on the page */
@@ -52,34 +56,34 @@
     --on-accent:     var(--ink);    /* text/icons placed on the accent colour */
     --selection-bg:  var(--acid);
 
-    --loader-bg:     var(--acid);
-    --loader-text:   var(--ink);
+    --loader-bg:     var(--ink);
+    --loader-text:   var(--acid);
 
-    --services-bg:   var(--bone);
-    --services-text: var(--ink);
+    --services-bg:   var(--ink-2);
+    --services-text: var(--bone);
     /* service rows cycle through these three */
     --panel-1-bg: var(--ink);   --panel-1-text: var(--bone);
-    --panel-2-bg: var(--acid);  --panel-2-text: var(--ink);
+    --panel-2-bg: var(--ink-3); --panel-2-text: var(--bone);
     --panel-3-bg: var(--ink-2); --panel-3-text: var(--bone);
 
-    --contact-bg:    var(--acid);
-    --contact-text:  var(--ink);
+    --contact-bg:    var(--ink-2);
+    --contact-text:  var(--bone);
 
     --footer-bg:     var(--ink);
     --footer-text:   var(--bone);
 
     /* accent-as-text inside the Services section (light bg in dark theme) */
-    --services-accent-text: color-mix(in srgb, var(--acid) 45%, var(--ink));
+    --services-accent-text: var(--acid);
 
     /* sticky section tag (top-left pill) */
     --tag-bg:   var(--acid);
     --tag-text: var(--ink);
-    --contact-tag-bg:   var(--ink);   /* pill on the accent-coloured contact section */
-    --contact-tag-text: var(--acid);
+    --contact-tag-bg:   var(--acid);
+    --contact-tag-text: var(--ink);
 
-    /* round "Send it" button */
-    --button-bg:         var(--ink);
-    --button-text:       var(--bone);
+    /* "Send it" button and resume card */
+    --button-bg:         var(--acid);
+    --button-text:       var(--ink);
     --button-hover-bg:   var(--bone);
     --button-hover-text: var(--ink);
 
@@ -96,20 +100,24 @@
    Applied when <html data-theme="light">. Only roles change; the palette
    above stays the same, so editing a palette colour updates both themes. */
 :root[data-theme="light"] {
+    /* "daylight" field manual: sand paper, olive ink */
     --page-bg:   var(--bone);
     --page-text: var(--ink);
-    --muted:     #6c695f;
-    --accent-text: color-mix(in srgb, var(--acid) 45%, var(--ink));
+    --muted:     #5f5b40;
+    --accent-text: color-mix(in srgb, var(--acid) 55%, var(--ink));
 
-    --services-bg:   var(--ink);
-    --services-text: var(--bone);
+    --services-bg:   var(--bone-2);
+    --services-text: var(--ink);
     --panel-1-bg: var(--bone);   --panel-1-text: var(--ink);
+    --panel-2-bg: #d8cda8;       --panel-2-text: var(--ink);
     --panel-3-bg: var(--bone-2); --panel-3-text: var(--ink);
+    --services-accent-text: color-mix(in srgb, var(--acid) 55%, var(--ink));
+
+    --contact-bg:   var(--bone-2);
+    --contact-text: var(--ink);
 
     --footer-bg:   var(--bone-2);
     --footer-text: var(--ink);
-
-    --services-accent-text: var(--acid);
 }
 
 /* ---------- 5. ACCENT OPTIONS ----------
@@ -119,12 +127,12 @@
    The buttons are ordered as a colour band (red → violet);
    the numbers only identify the saved choice. */
 :root {
-    --swatch-1: #2c6fff;   /* electric blue */
-    --swatch-2: #f11313;   /* blood red */
-    --swatch-3: var(--acid-default);   /* was pink (removed): old saved picks fall back to the default */
-    --swatch-4: #fbff00;   /* yellow */
-    --swatch-5: #ff7a00;   /* orange */
-    --swatch-6: #1600db;   /* indigo (light enough for dark text on it) */
-    --swatch-7: #7a1ccc;   /* violet */
+    --swatch-1: #46d3c2;   /* sonar cyan */
+    --swatch-2: #e5442b;   /* alert red */
+    --swatch-3: var(--acid-default);   /* retired slot: old saved picks fall back to the default */
+    --swatch-4: #e8dc3a;   /* signal yellow */
+    --swatch-5: #9ccc3c;   /* night-vision green */
+    --swatch-6: #6f9bff;   /* radio blue */
+    --swatch-7: #d9c99a;   /* sand */
 }
 
