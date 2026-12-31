@@ -1,11 +1,9 @@
 /* =========================================================
    Project content for project.html?p=<slug>.
-   Everything below is PLACEHOLDER copy: replace freely.
    Order here = order of "Next project" links.
 
-   images: each entry draws a themed placeholder box. When you have real
-   pictures, add  src: './images/your-file.jpg'  and it will be used instead.
-   ratio: width / height of the box (e.g. '16/9', '4/5', '1/1').
+   images: src points to a local photo under ./images/projects/
+   (free-to-use Unsplash photos). ratio: width / height of the frame.
    ========================================================= */
 window.PROJECTS = [
     {
@@ -15,73 +13,76 @@ window.PROJECTS = [
         year: '2026',
         role: 'Junior Software Engineer · FinTech',
         stack: ['Python', 'FastAPI', 'React', 'Tailwind', 'Docker'],
-        summary: 'An internal payroll platform that calculates paychecks for employees, clients and client-based projects, using a custom payroll engine built around the US tax system.',
+        summary: 'Payday Payroll System is an internal tool that calculates paychecks for employees, clients and client-based projects, powered by a custom payroll engine built around the US tax system.',
         sections: [
-            { title: 'The brief', text: 'Modernize a legacy US payroll system: calculate paychecks for employees, clients and client-based projects, and stay compliant with federal and state payroll regulations.' },
-            { title: 'The approach', text: 'Researched US tax calculation rules and implemented them in a custom payroll engine (Python, FastAPI), with a React and Tailwind front-end and customizable templates for categorizing and quick setup.' },
-            { title: 'The outcome', text: 'More accurate reports during payroll runs, checked together with QA, payroll specialists and product stakeholders. (Placeholder: add a measurable result here.)' },
+            { title: 'The brief', text: 'Modernize a legacy US payroll management system used to calculate paychecks for employees, clients and client-based projects. It had to stay accurate against federal and state tax rules while giving payroll staff flexible templates for categorizing and quick setup.' },
+            { title: 'The approach', text: 'Researched US tax calculation rules and implemented them in a custom payroll engine in Python and FastAPI. Built the React and Tailwind front-end around configurable templates so payroll specialists can categorize employees, clients and projects without changing code, and packaged the service with Docker.' },
+            { title: 'The outcome', text: 'More accurate reports during payroll runs, validated together with QA, payroll specialists and product stakeholders to keep calculations aligned with US tax and payroll regulations.' },
         ],
         images: [
-            { label: 'Dashboard overview', ratio: '16/9' },
-            { label: 'Pay run preview', ratio: '4/5' },
-            { label: 'Template editor', ratio: '4/5' },
-            { label: 'Reports', ratio: '21/9' },
+            { label: 'Payroll dashboard', ratio: '16/9', src: './images/projects/payroll-dashboard.jpg' },
+            { label: 'Pay run reports', ratio: '4/5', src: './images/projects/payroll-reports.jpg' },
+            { label: 'Template configuration', ratio: '4/5', src: './images/projects/payroll-templates.jpg' },
+            { label: 'Payroll analytics', ratio: '21/9', src: './images/projects/payroll-analytics.jpg' },
         ],
     },
     {
         slug: 'project-manager',
         name: 'Project Manager',
         type: 'Web Platform',
-        year: '2024',
+        year: '2025',
         role: 'Full-Stack Developer',
-        stack: ['Next.js', 'PostgreSQL', 'Tailwind'],
-        summary: 'A platform for managing a team under a project. Leads assign and prioritize tasks while members track their work with time-cards.',
+        stack: ['Next.js', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'AWS Amplify'],
+        summary: 'A full-stack team workspace for managing projects, tasks and time: leads assign and prioritize work while members track progress across boards, lists, tables and timelines.',
         sections: [
-            { title: 'The brief', text: 'Placeholder: a lightweight way for small teams to plan work and log time without the weight of an enterprise tool.' },
-            { title: 'The approach', text: 'Placeholder: a Next.js app backed by PostgreSQL, with role-based views for leads and members and a fast keyboard-first task board.' },
-            { title: 'The outcome', text: 'Placeholder: one board for planning, one sheet for time, and reports that write themselves.' },
+            { title: 'The brief', text: 'Give a team one place to plan work under a project: leads assign, organize and prioritize tasks, and members see what is theirs and track their work with time-cards.' },
+            { title: 'The approach', text: 'Built a Next.js and TypeScript front-end with drag-and-drop board, list, table and Gantt timeline views, Redux state and AWS Amplify authentication. An Express + Prisma API on PostgreSQL models users, teams, projects, tasks, assignments, comments and file attachments.' },
+            { title: 'The outcome', text: 'One workspace for planning, tracking and searching work — from priority queues (urgent through backlog) to team and user views, with charts and reports for project status.' },
         ],
         images: [
-            { label: 'Task board', ratio: '16/9' },
-            { label: 'Time-card', ratio: '1/1' },
-            { label: 'Team view', ratio: '1/1' },
+            { label: 'Sprint planning', ratio: '16/9', src: './images/projects/manager-planning.jpg' },
+            { label: 'Task priorities', ratio: '1/1', src: './images/projects/manager-board.jpg' },
+            { label: 'Team collaboration', ratio: '1/1', src: './images/projects/manager-team.jpg' },
+            { label: 'Task board workspace', ratio: '21/9', src: './images/projects/manager-workspace.jpg' },
         ],
     },
     {
         slug: 'pdf-analyzer',
         name: 'PDF Analyzer Agent',
         type: 'AI Agent',
-        year: '2024',
-        role: 'Developer',
-        stack: ['Python', 'LangChain', 'Pinecone', 'FastAPI'],
-        summary: 'Stores PDFs and uses them as context to answer questions, keeping chat history for continuity. Built for document analysis, resume screening and website chatbots.',
+        year: '2025',
+        role: 'Full-Stack Developer',
+        stack: ['Python', 'FastAPI', 'LangChain', 'Pinecone', 'Gemini', 'React'],
+        summary: 'An AI question-answering agent over uploaded PDFs: documents are indexed for semantic search, chat history keeps conversations coherent, and out-of-document questions fall back to live web search.',
         sections: [
-            { title: 'The brief', text: 'Placeholder: ask questions of a pile of documents and get answers that point back to the source.' },
-            { title: 'The approach', text: 'Placeholder: documents are chunked and embedded into Pinecone; LangChain retrieves the relevant passages and keeps conversation history.' },
-            { title: 'The outcome', text: 'Placeholder: a reusable agent that plugs into screening flows and site chatbots.' },
+            { title: 'The brief', text: 'Ask questions of a stack of PDFs and get answers grounded in the documents, while keeping chat history so follow-up questions still make sense.' },
+            { title: 'The approach', text: 'PyPDFLoader splits uploaded PDFs into chunks that are embedded and indexed in Pinecone. FastAPI and LangChain retrieve the relevant passages and pass them to Gemini 2.0 Flash, with a zero-shot agent routing out-of-context queries to DuckDuckGo web search. A React chat app talks to the API.' },
+            { title: 'The outcome', text: 'A reusable document assistant for PDF analysis, resume screening and website chatbots — answering from source material when it exists and falling back to the web when it does not.' },
         ],
         images: [
-            { label: 'Chat interface', ratio: '16/9' },
-            { label: 'Source citations', ratio: '4/5' },
-            { label: 'Upload flow', ratio: '4/5' },
+            { label: 'AI retrieval concept', ratio: '16/9', src: './images/projects/pdf-ai-cubes.jpg' },
+            { label: 'Semantic network', ratio: '4/5', src: './images/projects/pdf-network.jpg' },
+            { label: 'Connecting the pieces', ratio: '4/5', src: './images/projects/pdf-retrieval.jpg' },
+            { label: 'Agent routing', ratio: '21/9', src: './images/projects/pdf-schematic.jpg' },
         ],
     },
     {
         slug: 'algorithm-visualizer',
         name: 'Algorithm Visualizer',
         type: 'Web App',
-        year: '2023',
-        role: 'Developer & Designer',
-        stack: ['JavaScript', 'HTML', 'CSS'],
-        summary: 'An interactive web app that visually demonstrates basic sorting algorithms, making it easier to learn, compare and understand sorting logic step by step.',
+        year: '2025',
+        role: 'Full-Stack Developer',
+        stack: ['React', 'JavaScript', 'Vite', 'CSS'],
+        summary: 'Three sorting algorithms — Bubble, Selection and Quick Sort — animated side by side so every comparison, swap and pivot is visible step by step.',
         sections: [
-            { title: 'The brief', text: 'Placeholder: make sorting algorithms something you can watch, not just read.' },
-            { title: 'The approach', text: 'Placeholder: each algorithm emits its steps, and the UI plays them back with speed control and side-by-side comparison.' },
-            { title: 'The outcome', text: 'Placeholder: a small teaching tool that makes the difference between O(n²) and O(n log n) obvious at a glance.' },
+            { title: 'The brief', text: 'Sorting algorithms are easier to understand when you can watch them work. Build a small, playful tool that shows how basic sorts move data around instead of only reading about them in code.' },
+            { title: 'The approach', text: 'Built with React and Vite as three independent visualizers (Bubble, Selection and Quick Sort). Each component generates a random array with adjustable size, then async step loops drive state updates and highlight active comparisons, minimums or pivots while sorting.' },
+            { title: 'The outcome', text: 'A hands-on learning toy with animated bars, color-coded highlights and a reset button — making the differences between algorithms visible at a glance.' },
         ],
         images: [
-            { label: 'Bars in motion', ratio: '16/9' },
-            { label: 'Comparison mode', ratio: '21/9' },
+            { label: 'Algorithm code', ratio: '16/9', src: './images/projects/algo-code.jpg' },
+            { label: 'Sorting in motion', ratio: '21/9', src: './images/projects/algo-monitor.jpg' },
+            { label: 'Step-by-step logic', ratio: '4/5', src: './images/projects/algo-syntax.jpg' },
         ],
     },
     {
@@ -89,37 +90,18 @@ window.PROJECTS = [
         name: 'ID Card Generator',
         type: 'Web App',
         year: '2023',
-        role: 'Developer & Designer',
+        role: 'Full-Stack Developer',
         stack: ['JavaScript', 'HTML', 'CSS'],
-        summary: 'Creates professional digital ID cards with customizable details, photos and layouts, for quick generation at organizations or events.',
+        summary: 'A browser tool for creating professional digital ID cards with editable details, photo placement and selectable layouts for organizations and events.',
         sections: [
-            { title: 'The brief', text: 'Placeholder: print-ready ID cards for an event, without opening a design tool.' },
-            { title: 'The approach', text: 'Placeholder: a form-driven layout engine with templates, photo cropping and export.' },
-            { title: 'The outcome', text: 'Placeholder: cards for a whole event generated in one sitting.' },
+            { title: 'The brief', text: 'Events and organizations need ID cards quickly, without opening a design program for every attendee or employee.' },
+            { title: 'The approach', text: 'A form-driven card builder: enter the details, add a photo, choose a layout and see the card update live in the browser, ready to save or print.' },
+            { title: 'The outcome', text: 'A lightweight, self-contained utility for turning attendee or staff details into consistent, professional-looking cards in one sitting.' },
         ],
         images: [
-            { label: 'Card templates', ratio: '16/9' },
-            { label: 'Front', ratio: '4/5' },
-            { label: 'Back', ratio: '4/5' },
-        ],
-    },
-    {
-        slug: 'minecraft-mods',
-        name: 'Minecraft Mods',
-        type: 'Game Mods',
-        year: 'Ongoing',
-        role: 'Modder',
-        stack: ['Java'],
-        summary: "Experimenting with new ways to play: tinkering with Minecraft's systems to try out fresh mechanics, items and twists that make a familiar world feel new again.",
-        sections: [
-            { title: 'The idea', text: 'Placeholder: small experiments that change how a familiar world plays.' },
-            { title: 'The approach', text: 'Placeholder: Java mods that add items, mechanics and twists, tested in short play sessions.' },
-            { title: 'What I learned', text: "Placeholder: reading a large codebase and bending it without breaking it." },
-        ],
-        images: [
-            { label: 'New items', ratio: '16/9' },
-            { label: 'Mechanic test', ratio: '1/1' },
-            { label: 'World tweak', ratio: '1/1' },
+            { label: 'Identity documents', ratio: '16/9', src: './images/projects/idcard-document.jpg' },
+            { label: 'Access badge', ratio: '4/5', src: './images/projects/idcard-badge.jpg' },
+            { label: 'Photo layout', ratio: '4/5', src: './images/projects/idcard-portrait.jpg' },
         ],
     },
 ];

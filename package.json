@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "config": "node scripts/build-config.js"
+  },
   "dependencies": {
     "gsap": "^3.13.0"
   }

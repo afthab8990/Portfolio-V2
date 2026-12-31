@@ -21,8 +21,11 @@
         toastTimer = setTimeout(() => toastEl.classList.remove('is-on'), 2600);
     }
 
+    /* ---------- Config generated from .env (see CONTACT.md) ---------- */
+    const config = window.PORTFOLIO_CONFIG || {};
+    const EMAIL = config.contactEmail || 'afthab.pblc@gmail.com';
+
     /* ---------- Email: copy to clipboard, fall back to mail app ---------- */
-    const EMAIL = 'afthab.pblc@gmail.com';
     $$('[data-copy-email]').forEach((el) => {
         el.addEventListener('click', (e) => {
             if (!navigator.clipboard) return; // let mailto: open
@@ -33,18 +36,62 @@
         });
     });
 
-    /* ---------- Contact form: opens a pre-filled email ---------- */
+    /* ---------- Contact form: deliver to Gmail via Web3Forms ----------
+       Access key is loaded from JavaScript/config.js (generated from .env),
+       then posted client-side to Web3Forms' /submit endpoint. */
     const form = $('.form');
-    form.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = $('#name').value.trim();
-        const from = $('#email').value.trim();
-        const msg = $('#message').value.trim();
-        const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
-        const bodyText = encodeURIComponent(`${msg}\n\n${name}\n${from}`);
-        location.href = `mailto:${EMAIL}?subject=${subject}&body=${bodyText}`;
-        toast('Opening your mail app…');
-    });
+    if (form) {
+        const btn = $('.btn', form);
+        const btnText = $('.btn__text', form);
+        const keyInput = $('input[name="access_key"]', form);
+        if (config.web3formsAccessKey && keyInput) {
+            keyInput.defaultValue = config.web3formsAccessKey;
+            keyInput.value = config.web3formsAccessKey;
+        }
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = $('#name', form).value.trim();
+            const from = $('#email', form).value.trim();
+            const msg = $('#message', form).value.trim();
+            if (!name || !from || !msg) return;
+            if (!keyInput || !keyInput.value) {
+                toast('Contact form is not configured yet.');
+                return;
+            }
+
+            const data = new FormData(form);
+            data.set('name', name);
+            data.set('email', from);
+            data.set('message', msg);
+            data.set('subject', `Portfolio enquiry from ${name}`);
+            data.set('from_name', 'Afthab Ansari Portfolio');
+
+            btn.disabled = true;
+            btnText.textContent = 'Sending…';
+            try {
+                const res = await fetch(form.action, {
+                    method: 'POST',
+                    body: data,
+                    headers: { Accept: 'application/json' },
+                });
+                const result = await res.json().catch(() => ({}));
+                if (!res.ok || result.success !== true) {
+                    throw new Error(result.message || 'Delivery failed');
+                }
+                toast('Message sent — I’ll get back to you soon.');
+                form.reset();
+            } catch (err) {
+                // Fall back to the visitor's mail app if the service is unreachable.
+                const subject = encodeURIComponent(`Portfolio enquiry from ${name}`);
+                const bodyText = encodeURIComponent(`${msg}\n\n${name}\n${from}`);
+                location.href = `mailto:${EMAIL}?subject=${subject}&body=${bodyText}`;
+                toast('Could not send automatically — opening your mail app…');
+            } finally {
+                btn.disabled = false;
+                btnText.textContent = 'Send it';
+            }
+        });
+    }
 
     // Theme & accent controls live in prefs.js (shared with project.html).
 
@@ -311,7 +358,7 @@
     const STACK = [
         'Python', 'React', 'TypeScript', 'Django', 'FastAPI', 'PostgreSQL', 'Docker', 'AWS',
         'LangChain', 'Pinecone', 'n8n', 'JavaScript', 'Node.js', 'Tailwind', 'MongoDB', 'Java',
-        'MySQL', 'Flask', 'OpenCV', 'Git', 'SQL', 'Figma', 'Photoshop', 'Blender',
+        'MySQL', 'OpenCV', 'Git', 'SQL', 'Figma', 'Photoshop', 'Blender',
     ];
     const gridEl = $('.skillgrid');
     function buildTiles() {

@@ -867,6 +867,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
 .contact__loc { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-soft); }
 
 .form { display: flex; flex-direction: column; gap: clamp(24px, 3vw, 40px); }
+.form__honey { display: none; }
 .field { position: relative; }
 .field input, .field textarea {
     width: 100%;
@@ -916,6 +917,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
 .btn:hover .btn__fill, .btn.is-hover .btn__fill { transform: translateY(0); }
 .btn__text { font-family: var(--display); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 16px; transition: color 0.4s; }
 .btn:hover .btn__text, .btn.is-hover .btn__text { color: var(--button-hover-text); }
+.btn:disabled { opacity: 0.6; cursor: wait; pointer-events: none; }
 
 /* ---------- Footer ---------- */
 .footer { position: relative; background: var(--footer-bg); color: var(--footer-text); padding: clamp(70px, 9vw, 130px) var(--pad) var(--pad); overflow: hidden; }
