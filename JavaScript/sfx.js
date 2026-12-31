@@ -45,12 +45,15 @@
 
     function play(name) {
         if (buffers[name] && ctx.state !== 'running') {
-            // Suspended (no gesture yet, or the browser paused it): resume, then play.
+            // Still locked (no gesture yet): try to resume, but only play if it
+            // happens right away. Otherwise every hover made before the first
+            // click would pile up and all fire at once when audio unlocks.
+            const asked = performance.now();
             let stopped = false;
-            ctx.resume().then(() => {
-                if (!stopped && ctx.state === 'running') handle = play(name);
-            }).catch(() => {});
             let handle = null;
+            ctx.resume().then(() => {
+                if (!stopped && ctx.state === 'running' && performance.now() - asked < 150) handle = play(name);
+            }).catch(() => {});
             return { stop: () => { stopped = true; if (handle) handle.stop(); } };
         }
         if (buffers[name]) {
@@ -70,9 +73,11 @@
         return { stop: () => a.pause() };
     }
 
-    // Unlock audio on the first real gesture.
+    // Unlock audio on the first real gesture. Only these events count as a
+    // "user activation" for the browser: a touch unlocks on pointerup/touchend,
+    // not on touchstart, so a first tap used to leave mobile audio locked.
     const unlock = () => { if (ctx && ctx.state !== 'running') ctx.resume(); };
-    ['pointerdown', 'keydown', 'touchstart'].forEach((t) =>
+    ['pointerdown', 'pointerup', 'mousedown', 'touchend', 'click', 'keydown'].forEach((t) =>
         addEventListener(t, unlock, { capture: true, passive: true }));
 
     /* Mouse hover, resolved from the pointer position on move AND on scroll:

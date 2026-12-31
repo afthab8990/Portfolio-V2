@@ -1034,6 +1034,7 @@ section { position: relative; padding: clamp(90px, 12vw, 180px) var(--pad); }
     letter-spacing: -0.015em;
 }
 .pj__meta { display: grid; grid-template-columns: 1fr 1.4fr 2fr; margin: 0; border-top: 1px solid var(--line); }
+.pj__meta.no-role { grid-template-columns: 1fr 3.4fr; }
 .pj__meta > div { padding: 18px 16px 0 0; }
 .pj__meta dt { font-family: var(--display); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-text); margin-bottom: 8px; }
 .pj__meta dd { margin: 0; font-size: 17px; }

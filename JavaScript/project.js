@@ -24,7 +24,8 @@
     $('.pj__title .word').textContent = p.name;
     $('.pj__summary').textContent = p.summary;
     $('.pj__year').textContent = p.year;
-    $('.pj__role').textContent = p.role;
+    if (p.role) $('.pj__role').textContent = p.role;
+    else { $('.pj__role').parentElement.remove(); $('.pj__meta').classList.add('no-role'); }
     $('.pj__stack').innerHTML = p.stack.map((s) => `<span>${esc(s)}</span>`).join('');
     $('.curtain__label').textContent = p.name;
 
@@ -35,9 +36,11 @@
             : `<div class="ph"><span class="ph__icon" aria-hidden="true"></span><span class="ph__label">${esc(img.label)}</span><span class="ph__hint">Placeholder image</span></div>`;
         return `<div class="pj__frame" style="aspect-ratio:${esc(img.ratio || '16/9')}">${inner}</div><figcaption><span>${String(n).padStart(2, '0')}</span>${esc(img.label)}</figcaption>`;
     };
-    const [cover, ...rest] = p.images;
-    $('.pj__cover').innerHTML = figure(cover, 1);
-    $('.pj__gallery').innerHTML = rest.map((img, i) => {
+    const [cover, ...rest] = p.images || [];
+    if (cover) $('.pj__cover').innerHTML = figure(cover, 1);
+    else $('.pj__cover').remove();
+    if (!rest.length) $('.pj__gallery').remove();
+    if (rest.length) $('.pj__gallery').innerHTML = rest.map((img, i) => {
         const [w, h] = String(img.ratio || '16/9').split('/').map(Number);
         const wide = w / (h || 1) > 1.5;   // e.g. 16/9, 21/9 span the full width
         return `<figure class="pj__shot reveal${wide ? ' is-wide' : ''}">${figure(img, i + 2)}</figure>`;
@@ -130,7 +133,7 @@
         .to(curtain, { yPercent: -100, duration: 0.85, ease: 'expo.inOut' }, '-=0.2')
         .from('.pj__title .word', { yPercent: 110, duration: 1.1, ease: 'expo.out' }, '-=0.45')
         .from('.pj__eyebrow, .pj__summary, .pj__meta > div', { y: 24, autoAlpha: 0, duration: 0.9, ease: 'expo.out', stagger: 0.06 }, '-=0.9')
-        .from('.pj__cover .pj__frame', { clipPath: 'inset(100% 0 0 0)', duration: 1.1, ease: 'expo.inOut' }, '-=1');
+        .from(cover ? '.pj__cover .pj__frame' : [], { clipPath: 'inset(100% 0 0 0)', duration: 1.1, ease: 'expo.inOut' }, '-=1');
     if (reduced) enter.progress(1);
 
     // Home reads this to skip its loader and show the curtain instead.
