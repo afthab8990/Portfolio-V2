@@ -29,22 +29,22 @@
     $('.pj__stack').innerHTML = p.stack.map((s) => `<span>${esc(s)}</span>`).join('');
     $('.curtain__label').textContent = p.name;
 
-    // A picture: the real image if src is given, else a themed placeholder box.
+    // A picture or video: the real media if src is given, else a themed placeholder box.
     const figure = (img, n) => {
+        const video = /\.(mp4|webm|mov)(\?.*)?$/i.test(img.src || '');
         const inner = img.src
-            ? `<img src="${esc(img.src)}" alt="${esc(img.label)}" loading="lazy">`
+            ? (video
+                ? `<video src="${esc(img.src)}" controls loop muted playsinline preload="metadata" aria-label="${esc(img.label)}"></video>`
+                : `<img src="${esc(img.src)}" alt="${esc(img.label)}" loading="lazy">`)
             : `<div class="ph"><span class="ph__icon" aria-hidden="true"></span><span class="ph__label">${esc(img.label)}</span><span class="ph__hint">Placeholder image</span></div>`;
-        return `<div class="pj__frame" style="aspect-ratio:${esc(img.ratio || '16/9')}">${inner}</div><figcaption><span>${String(n).padStart(2, '0')}</span>${esc(img.label)}</figcaption>`;
+        return `<div class="pj__frame" style="aspect-ratio:${esc(img.ratio || '16/9')}">${inner}<figcaption class="pj__cap"><span class="pj__cap-name">${esc(img.label)}</span></figcaption></div>`;
     };
     const [cover, ...rest] = p.images || [];
     if (cover) $('.pj__cover').innerHTML = figure(cover, 1);
     else $('.pj__cover').remove();
+
     if (!rest.length) $('.pj__gallery').remove();
-    if (rest.length) $('.pj__gallery').innerHTML = rest.map((img, i) => {
-        const [w, h] = String(img.ratio || '16/9').split('/').map(Number);
-        const wide = w / (h || 1) > 1.5;   // e.g. 16/9, 21/9 span the full width
-        return `<figure class="pj__shot reveal${wide ? ' is-wide' : ''}">${figure(img, i + 2)}</figure>`;
-    }).join('');
+    else $('.pj__gallery').innerHTML = rest.map((img, i) => `<figure class="pj__shot reveal">${figure(img, i + 2)}</figure>`).join('');
 
     $('.pj__sections').innerHTML = p.sections.map((s, i) => `
         <li class="pj__section reveal">
@@ -176,7 +176,8 @@
         start: 'top 90%',
         onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 1, ease: 'expo.out', stagger: 0.1, overwrite: true }),
     });
-    $$('.pj__frame > *').forEach((el) => {
+    // Gentle parallax on stills (videos stay put so their controls remain clickable)
+    $$('.pj__frame > img').forEach((el) => {
         gsap.fromTo(el, { yPercent: -6 }, {
             yPercent: 6,
             ease: 'none',
